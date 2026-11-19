@@ -23,9 +23,14 @@ function scrollToId(id: string) {
 
 /**
  * Top nav and the floating section-map dots are chrome that sits over the hero's
- * fixed dark photo backdrop on every route — pinned to dark-mode's palette
- * (matching `:root[data-theme='dark']` in design-system.css) regardless of the
- * site's own light/dark toggle, rather than following it like page content does.
+ * fixed dark photo backdrop on every route — pinned to dark-mode's background/text/
+ * border palette (matching `:root[data-theme='dark']` in design-system.css)
+ * regardless of the site's own light/dark toggle, rather than following it like page
+ * content does. The accent color is deliberately NOT pinned here — it falls through
+ * to whatever `--color-accent-primary`/`-dim` the live theme already defines, so this
+ * chrome's accent always matches the one other UI on the current page is using
+ * (e.g. the darker light-mode accent), instead of looking like a leftover from an
+ * earlier, brighter accent value.
  */
 const PINNED_DARK_CHROME_VARS = {
   '--color-bg-base': '#0a0a0a',
@@ -37,8 +42,6 @@ const PINNED_DARK_CHROME_VARS = {
   '--color-text-secondary': '#f5f5f0',
   '--color-text-muted': '#9a9a94',
   '--color-text-inverse': '#0a0a0a',
-  '--color-accent-primary': '#ff6b1a',
-  '--color-accent-primary-dim': 'rgba(255, 107, 26, 0.14)',
   '--color-border-subtle': 'rgba(245, 245, 240, 0.08)',
   '--color-border-default': '#f5f5f0',
   '--color-border-strong': 'rgba(245, 245, 240, 0.24)',
@@ -254,9 +257,11 @@ export function AppShell() {
       <SiteFooter />
       {isHome ? (
         <nav
+          // Unlike the header bar above, these dots sit over ordinary page background
+          // (not the hero's fixed dark photo backdrop), so they follow the live
+          // light/dark theme like normal page chrome instead of PINNED_DARK_CHROME_VARS.
           className="pointer-events-auto fixed bottom-10 right-6 top-1/2 z-[var(--z-floating)] hidden -translate-y-1/2 flex-col gap-3 xl:flex"
           aria-label="Section map"
-          style={PINNED_DARK_CHROME_VARS}
         >
           {dots.map((s) => {
             const isActive = activeSection === s.id
@@ -270,9 +275,14 @@ export function AppShell() {
                 className={cn(
                   'group relative flex h-8 w-8 items-center justify-center rounded-full border text-[10px] transition-all duration-300 outline-none',
                   isActive
-                    ? 'border-[var(--color-accent-primary)] bg-[var(--color-accent-primary-dim)] text-[var(--color-accent-primary)] scale-110 shadow-[0_0_12px_rgba(255,107,26,0.4)]'
+                    ? 'border-[var(--color-accent-primary)] bg-[var(--color-accent-primary-dim)] text-[var(--color-accent-primary)] scale-110'
                     : 'border-[var(--color-border-default)] bg-[var(--color-bg-surface)] text-[var(--color-text-muted)] hover:border-[var(--color-accent-primary)] hover:text-[var(--color-accent-primary)] hover:scale-105',
                 )}
+                style={
+                  isActive
+                    ? { boxShadow: '0 0 12px color-mix(in oklab, var(--color-accent-primary) 40%, transparent)' }
+                    : undefined
+                }
               >
                 <span className="sr-only">{s.label}</span>
                 <span aria-hidden className="font-[var(--font-mono)]">{s.short}</span>
