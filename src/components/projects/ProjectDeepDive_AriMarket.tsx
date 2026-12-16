@@ -356,9 +356,9 @@ export default function AriMarketDeepDive() {
               ))}
             </div>
           </div>
-          <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
+          <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-5xl flex-col items-center break-words text-center">
             <p className="ari-mono text-xs uppercase tracking-[0.24em] text-[#10B981]">[ CASE STUDY / 2024 ]</p>
-            <h1 className="ari-display mt-4 text-5xl font-extrabold tracking-tight text-white sm:text-7xl">AriMarket</h1>
+            <h1 className="ari-display mt-4 text-4xl font-extrabold tracking-tight text-white min-[400px]:text-5xl sm:text-7xl">AriMarket</h1>
             <p className="ari-display mt-4 max-w-2xl text-base text-[#9BB0CC] sm:text-xl">
               AI-Driven Commodity Price Prediction for Metro Manila
             </p>
