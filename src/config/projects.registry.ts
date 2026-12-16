@@ -9,6 +9,7 @@ import bgSchedulIo from '@/assets/background/schedul_io.jpg'
 import bgSellIo from '@/assets/background/sell_io.jpg'
 import bgPurchIo from '@/assets/background/purch_io.jpg'
 import bgLedgIo from '@/assets/background/ledg_io.svg'
+import bgPayrollPh from '@/assets/background/payrollph.svg'
 
 export type { ProjectId, VizKind }
 
@@ -141,6 +142,77 @@ export const PROJECTS: ProjectEntry[] = [
       { label: 'Migrations', value: 19, suffix: '', description: 'Forward-only SQL migrations' },
       { label: '.NET tests', value: 195, suffix: '', description: 'About 195, run against real PostgreSQL' },
       { label: 'Concurrent retries', value: 100, suffix: '', description: 'Identical requests create one journal (test E5)' },
+    ],
+  },
+  {
+    id: 'payrollph',
+    slug: 'payrollph',
+    title: 'PayrollPH',
+    tagline: 'Philippine HR information system and payroll web app, co-developed with a lead developer',
+    personalHook:
+      'Payroll is a place where a small logic error changes someone\'s pay — so the rules were pushed into the database with Row Level Security instead of a custom server.',
+    complexity: 'high',
+    problem:
+      'Philippine workplaces need employee records, semi-monthly payroll, statutory contributions, leave with multi-step approvals, overtime and deductions in one place, with employees seeing only what they should.',
+    solution:
+      'A Vue 3 and TypeScript single-page app talking directly to Supabase, with authorization enforced in the database through Row Level Security and SECURITY DEFINER functions, and no custom application server. Deployed for a client; there is no public demo.',
+    challenge:
+      'Keeping pay-affecting rules correct — duplicate deduction carryovers, closed loans still being deducted, leave-credit rules — while moving from a prototype with a separate backend to direct, database-enforced access.',
+    outcome:
+      'A deployed HRIS and payroll system covering payroll runs with a draft, posted, released or voided lifecycle, leave workflows, deductions, and employee self-service. Co-developed: my part is listed separately on the case study.',
+    lessonsLearned: [
+      'Requests that fire before the auth session is restored load empty data, so data fetching has to wait for the session.',
+      'Column-level grants do not automatically cover newly added settings, which shows up as a recurring permission-denied error.',
+      'Where a small rule error changes pay, fixes need to be traced to a specific rule, such as the cap on damage deductions, not patched around.',
+    ],
+    techDeep: {
+      architecture:
+        'Vue 3 (TSX, Composition API) single-page app with Pinia and Vue Router → Supabase JS client → PostgreSQL with Row Level Security and SECURITY DEFINER functions; Supabase Auth and private Storage for 201-file documents; hosted on Cloudflare Pages.',
+      keyDecisions: [
+        'No custom application server: the frontend calls Supabase directly and the database enforces authorization',
+        'Payroll runs stored in the database with role-gated operations instead of browser storage',
+        'Numbered SQL migrations for schema history',
+      ],
+      tradeoffs:
+        'Putting authorization in the database removes a server layer but makes policy and grant mistakes the main failure mode. There are no automated tests.',
+    },
+    decisions: [
+      {
+        title: 'Direct Supabase access, no custom backend',
+        detail:
+          'An earlier prototype used serverless API functions; the frontend was refactored to call Supabase directly and the separate backend was removed.',
+      },
+      {
+        title: 'Authorization in the database',
+        detail:
+          'Row Level Security and SECURITY DEFINER functions decide who can read and change payroll, leave and employee records, rather than the UI.',
+      },
+      {
+        title: 'Payroll lifecycle in the database',
+        detail:
+          'Payroll runs move through draft, posted, released and voided, and only released payslips are visible to employees.',
+      },
+    ],
+    architectureSummary:
+      'Vue 3 SPA → Supabase (PostgreSQL with Row Level Security and SECURITY DEFINER functions, Auth, Storage) → hosted on Cloudflare Pages; no custom application server.',
+    technicalNotes:
+      'Project description reflects the whole system; the case study separates the lead developer\'s work from mine. Contributions are amounts entered by HR, not computed from official rate tables. No 13th month pay, no automated tests.',
+    stack: [
+      { name: 'Vue 3 · TypeScript · Vite', reason: 'Composition API with TSX for a typed single-page client.' },
+      { name: 'Pinia · Vue Router', reason: 'Client state and routing for role-based screens.' },
+      { name: 'Supabase (PostgreSQL, Auth, Storage)', reason: 'Database, sign-in and private document storage without a custom server.' },
+      { name: 'Row Level Security · SECURITY DEFINER RPCs', reason: 'Authorization enforced where the data lives.' },
+      { name: 'ExcelJS · pdfmake', reason: 'Excel and PDF exports such as leave forms and DTR.' },
+      { name: 'Cloudflare Pages', reason: 'Hosting for the single-page app.' },
+    ],
+    skillIds: ['vue', 'ts', 'supabase', 'postgresql', 'vite', 'git'],
+    viz: 'none',
+    imageUrl: bgPayrollPh,
+    metrics: [
+      { label: 'Payroll run states', value: 4, suffix: '', description: 'Draft, posted, released, voided' },
+      { label: 'User roles', value: 3, suffix: '', description: 'HR/Admin, Manager, Employee' },
+      { label: 'Contribution types', value: 3, suffix: '', description: 'SSS, PhilHealth, Pag-IBIG' },
+      { label: 'Deduction types', value: 4, suffix: '', description: 'Utility bills, cash advances, loans, other' },
     ],
   },
   {

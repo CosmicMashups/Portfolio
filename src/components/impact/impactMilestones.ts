@@ -21,6 +21,17 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
     ],
   },
   {
+    projectId: 'payrollph',
+    year: 'Jun–Dec 2026',
+    impact:
+      'Co-developed Philippine HRIS and payroll web app: Supabase with Row Level Security instead of a custom server, database-backed leave, a public filing page and CSV import, plus payroll and leave-credit fixes.',
+    metrics: [
+      { label: 'Role', value: 'Co-developer' },
+      { label: 'Backend', value: 'Supabase + RLS' },
+      { label: 'Frontend', value: 'Vue 3 + TypeScript' },
+    ],
+  },
+  {
     projectId: 'purch_io',
     year: 'Aug–Sep 2026',
     impact:

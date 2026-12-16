@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="900" fill="#F6F0E2"/><rect x="0" y="0" width="1600" height="90" fill="#1B2A41"/>
+<g font-family="IBM Plex Mono, monospace" font-size="24" fill="#F6F0E2"><text x="60" y="56">CUTOFF 1-15</text><text x="1180" y="56">CUTOFF 16-30</text></g>
+<rect x="420" y="170" width="760" height="620" fill="#FFFBF0" stroke="#1B2A41" stroke-width="4" stroke-dasharray="18 10"/>
+<g font-family="IBM Plex Mono, monospace" font-size="28" fill="#1B2A41"><text x="470" y="250">PAYSLIP</text><text x="470" y="330">Basic pay</text><text x="1010" y="330">22,500.00</text><text x="470" y="390">Overtime</text><text x="1010" y="390">1,150.00</text><text x="470" y="450">Late and absences</text><text x="1010" y="450" fill="#C2410C">-640.00</text><text x="470" y="510">Contributions</text><text x="1010" y="510" fill="#C2410C">-1,650.00</text></g>
+<path d="M470 560h660" stroke="#1B2A41" stroke-width="3"/><g font-family="IBM Plex Mono, monospace" font-size="34" fill="#1B2A41"><text x="470" y="630">Net pay</text><text x="960" y="630">sample</text></g>
+<rect x="470" y="690" width="210" height="46" rx="23" fill="#C2410C"/><text x="500" y="722" font-family="IBM Plex Mono, monospace" font-size="24" fill="#FFFBF0">Released</text></svg>

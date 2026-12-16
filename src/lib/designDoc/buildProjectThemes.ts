@@ -108,6 +108,16 @@ const registryOverrides: Partial<Record<ProjectId, ThemeOverrides>> = {
     density: 'high',
     radius: 'sm',
   },
+  payrollph: {
+    accentPrimary: '#C2410C',
+    accentSecondary: '#1B2A41',
+    chartA: '#C2410C',
+    chartB: '#1B2A41',
+    chartC: '#B99A62',
+    chartD: '#0F766E',
+    density: 'medium',
+    radius: 'md',
+  },
 }
 
 export function buildThemes(): Record<ProjectId, ThemeAccentBundle> {

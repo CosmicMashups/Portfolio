@@ -19,9 +19,10 @@ export const SKILL_NODES: SkillNode[] = [
   { id: 'python-ml', label: 'Python · ML', category: 'ai', projectIds: ['arimarket', 'pocketpt', 'mashhub'] },
   { id: 'pytorch', label: 'PyTorch / TFLite', category: 'ai', projectIds: ['pocketpt'] },
   { id: 'eval', label: 'Evaluation', category: 'ai', projectIds: ['arimarket', 'pocketpt'] },
-  { id: 'ts', label: 'TypeScript', category: 'frontend', projectIds: ['mashhub', 'expens_io_business', 'ledg_io'] },
+  { id: 'ts', label: 'TypeScript', category: 'frontend', projectIds: ['mashhub', 'expens_io_business', 'ledg_io', 'payrollph'] },
   { id: 'react', label: 'React', category: 'frontend', projectIds: ['mashhub', 'expens_io_business', 'ledg_io'] },
   { id: 'tailwind', label: 'Tailwind', category: 'frontend', projectIds: ['mashhub', 'expens_io_business', 'ledg_io'] },
+  { id: 'vue', label: 'Vue 3', category: 'frontend', projectIds: ['payrollph'] },
   { id: 'flutter', label: 'Flutter', category: 'frontend', projectIds: ['pocketpt', 'expens_io', 'purch_io'] },
   { id: 'php', label: 'PHP / LAMP', category: 'backend', projectIds: ['registrar', 'arimarket'] },
   { id: 'mysql', label: 'MySQL', category: 'backend', projectIds: ['registrar', 'arimarket'] },
@@ -29,16 +30,16 @@ export const SKILL_NODES: SkillNode[] = [
   { id: 'firebase', label: 'Firebase', category: 'backend', projectIds: ['expens_io'] },
   { id: 'javascript', label: 'JavaScript', category: 'frontend', projectIds: ['registrar', 'arimarket'] },
   { id: 'html-css', label: 'HTML · CSS', category: 'frontend', projectIds: ['registrar', 'arimarket'] },
-  { id: 'vite', label: 'Vite', category: 'tools', projectIds: ['mashhub', 'expens_io_business', 'ledg_io'] },
+  { id: 'vite', label: 'Vite', category: 'tools', projectIds: ['mashhub', 'expens_io_business', 'ledg_io', 'payrollph'] },
   {
     id: 'git',
     label: 'Git / CI',
     category: 'tools',
-    projectIds: ['arimarket', 'pocketpt', 'mashhub', 'expens_io', 'registrar', 'expens_io_business', 'schedul_io', 'sell_io', 'purch_io', 'ledg_io'],
+    projectIds: ['arimarket', 'pocketpt', 'mashhub', 'expens_io', 'registrar', 'expens_io_business', 'schedul_io', 'sell_io', 'purch_io', 'ledg_io', 'payrollph'],
   },
   { id: 'java-spring', label: 'Java / Spring Boot', category: 'backend', projectIds: ['schedul_io'] },
-  { id: 'postgresql', label: 'PostgreSQL', category: 'backend', projectIds: ['schedul_io', 'expens_io_business', 'purch_io', 'ledg_io'] },
-  { id: 'supabase', label: 'Supabase', category: 'backend', projectIds: ['expens_io_business'] },
+  { id: 'postgresql', label: 'PostgreSQL', category: 'backend', projectIds: ['schedul_io', 'expens_io_business', 'purch_io', 'ledg_io', 'payrollph'] },
+  { id: 'supabase', label: 'Supabase', category: 'backend', projectIds: ['expens_io_business', 'payrollph'] },
   { id: 'csharp-dotnet', label: 'C# / .NET 8', category: 'backend', projectIds: ['sell_io', 'purch_io', 'ledg_io'] },
 ]
 
@@ -58,6 +59,8 @@ export const SKILL_EDGES: SkillEdge[] = [
   { source: 'java-spring', target: 'postgresql' },
   { source: 'supabase', target: 'postgresql' },
   { source: 'react', target: 'supabase' },
+  { source: 'ts', target: 'vue' },
+  { source: 'vue', target: 'supabase' },
   { source: 'csharp-dotnet', target: 'sqlite' },
 ]
 
