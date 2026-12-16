@@ -7,6 +7,7 @@ import logoRegistrar from '@/assets/logo/registrar.png'
 import logoSchedulIo from '@/assets/logo/schedul_io.jpg'
 import logoSellIo from '@/assets/logo/sell_io.jpg'
 import logoPurchIo from '@/assets/logo/purch_io.jpg'
+import logoLedgIo from '@/assets/logo/ledg_io.svg'
 
 export const PROJECT_LOGO_SRC: Partial<Record<ProjectId, string>> = {
   arimarket: logoAriMarket,
@@ -19,6 +20,7 @@ export const PROJECT_LOGO_SRC: Partial<Record<ProjectId, string>> = {
   schedul_io: logoSchedulIo,
   sell_io: logoSellIo,
   purch_io: logoPurchIo,
+  ledg_io: logoLedgIo,
 }
 
 export function projectLogoSrc(id: ProjectId): string | undefined {

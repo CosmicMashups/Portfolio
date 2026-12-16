@@ -98,6 +98,16 @@ const registryOverrides: Partial<Record<ProjectId, ThemeOverrides>> = {
     density: 'medium',
     radius: 'md',
   },
+  ledg_io: {
+    accentPrimary: '#4FB38A',
+    accentSecondary: '#D2AE5E',
+    chartA: '#4FB38A',
+    chartB: '#D2AE5E',
+    chartC: '#7FA895',
+    chartD: '#E5775A',
+    density: 'high',
+    radius: 'sm',
+  },
 }
 
 export function buildThemes(): Record<ProjectId, ThemeAccentBundle> {

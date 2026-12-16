@@ -28,6 +28,7 @@ import { ExpensIoBusinessPage } from '@/pages/ExpensIoBusinessPage'
 import { SchedulIoPage } from '@/pages/SchedulIoPage'
 import { SellIoPage } from '@/pages/SellIoPage'
 import { PurchIoPage } from '@/pages/PurchIoPage'
+import { LedgIoPage } from '@/pages/LedgIoPage'
 import { useThemeAccent } from '@/app/providers/useThemeAccent'
 import { usePrefersReducedMotion } from '@/app/providers/usePrefersReducedMotion'
 import { useTechnicalView } from '@/app/providers/useTechnicalView'
@@ -56,6 +57,10 @@ export function ProjectPage() {
 
   if (project.slug === 'pocketpt') {
     return <PocketPTPage />
+  }
+
+  if (project.slug === 'ledg-io') {
+    return <LedgIoPage />
   }
 
   if (project.slug === 'purch-io') {

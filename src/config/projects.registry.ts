@@ -8,6 +8,7 @@ import bgExpensIoBusiness from '@/assets/background/expens_io_business.jpg'
 import bgSchedulIo from '@/assets/background/schedul_io.jpg'
 import bgSellIo from '@/assets/background/sell_io.jpg'
 import bgPurchIo from '@/assets/background/purch_io.jpg'
+import bgLedgIo from '@/assets/background/ledg_io.svg'
 
 export type { ProjectId, VizKind }
 
@@ -66,6 +67,82 @@ export interface ProjectEntry {
 }
 
 export const PROJECTS: ProjectEntry[] = [
+  {
+    id: 'ledg_io',
+    slug: 'ledg-io',
+    title: 'Ledg.io',
+    tagline: 'A double-entry accounting system that can prove its books were not changed',
+    personalHook:
+      'Accountants need books that cannot be silently altered, can be verified, and can be recovered — so the rules live in PostgreSQL, not in application code that might be wrong.',
+    liveUrl: 'https://ledg-staging.vercel.app/',
+    liveLabel: 'Staging demo',
+    complexity: 'high',
+    problem:
+      'Accounting records must stay correct even when application code is wrong, a privileged user could alter history, a retried request could book twice, and a backup is only useful if it actually restores.',
+    solution:
+      'A multi-company, double-entry web application on ASP.NET Core 8 and PostgreSQL. Balance, immutability and period rules are enforced by database triggers and functions, journals and audit events are linked by SHA-256 hash chains, and writes are made retry-safe with idempotency keys.',
+    challenge:
+      'Making tampering detectable even for someone with database access, while keeping reports fast at volume and keeping keyboard-driven journal entry quick for accountants.',
+    outcome:
+      'A working system with 49 API routes, 19 forward-only migrations and about 195 .NET tests run against real PostgreSQL, plus Vitest and Playwright suites, a drilled encrypted backup restore, and a staging deployment.',
+    lessonsLearned: [
+      'A test caught an incomplete privilege fix: the setting changed in one migration did not remove the global default, and a follow-up migration fixed it.',
+      'Copying the date onto journal lines with a composite foreign key improved performance and also stopped an owner editing a journal date.',
+      'The restore drill found a real setup problem: the backup job must not try to create its bucket when its key is limited to one bucket.',
+      'Measuring before choosing: the first reporting design missed its 2-second target at 3.3 million lines per company, so the schema changed before the API was built.',
+    ],
+    techDeep: {
+      architecture:
+        'React 19 client (generated from an OpenAPI description) → ASP.NET Core 8 API with explicit SQL via Npgsql → PostgreSQL holding the accounting rules. Supabase proves identity and stores private documents; scheduled jobs run as commands of the same container image and write encrypted backups and digests to an off-site vault.',
+      keyDecisions: [
+        'Rules that protect the ledger live in SQL; workflow and permissions live in C#',
+        'SHA-256 hash chains over journals and audit events, with digests stored outside the database',
+        'Idempotency keys stored in the database so a retried request cannot book twice',
+        'Forward-only SQL migrations with checksummed applied files',
+      ],
+      tradeoffs:
+        'One modular monolith in one container, a separate database and sign-in project per deployment, and no ORM trade some convenience for isolation and a single authoritative history.',
+    },
+    decisions: [
+      {
+        title: 'Ledger rules in PostgreSQL',
+        detail:
+          'Balance, immutability and period rules are triggers and functions, so invariants hold whatever calls the database. Posted journals are never edited; corrections reverse and replace.',
+      },
+      {
+        title: 'Tamper-evident hash chains',
+        detail:
+          'Altering a posted or audit row breaks verification. Removing the newest entry is caught only by comparing with a digest saved outside the database at period close.',
+      },
+      {
+        title: 'Retry-safe posting',
+        detail:
+          'Idempotency keys are stored in the database. A test sends 100 identical concurrent requests and checks that exactly one journal is created.',
+      },
+    ],
+    architectureSummary:
+      'React client → ASP.NET Core 8 API → PostgreSQL (rules enforced here); Supabase Auth and Storage; scheduled jobs from the same image write encrypted backups and digests to an off-site vault.',
+    technicalNotes:
+      'Figures counted on the main branch on 2026-12-16. Performance numbers are from a local Docker benchmark, not a hosted server. A staging deployment is linked; there is no claim of production use.',
+    stack: [
+      { name: 'C# · ASP.NET Core 8 · Npgsql', reason: 'Explicit SQL with no ORM, so every statement against the ledger is visible and reviewable.' },
+      { name: 'PostgreSQL', reason: 'Constraints, triggers, functions and role privileges carry the accounting invariants.' },
+      { name: 'React 19 · TypeScript · Vite · Tailwind CSS', reason: 'Typed client generated from the API description so it cannot drift from the server.' },
+      { name: 'React Aria Components · GSAP', reason: 'Accessible keyboard-driven entry and restrained motion.' },
+      { name: 'Supabase Auth (TOTP) · Storage', reason: 'Identity proof and private document storage, with Ledg keeping its own users and roles.' },
+      { name: 'xUnit · Vitest · Playwright · axe', reason: 'Tests against real PostgreSQL, plus accessibility checks aimed at WCAG 2.2 AA.' },
+      { name: 'Docker · GitHub Actions', reason: 'One image, tests, a nightly job and a tagged release workflow.' },
+    ],
+    skillIds: ['csharp-dotnet', 'postgresql', 'react', 'ts', 'tailwind', 'vite', 'git'],
+    viz: 'none',
+    imageUrl: bgLedgIo,
+    metrics: [
+      { label: 'API routes', value: 49, suffix: '', description: 'Routes under /api' },
+      { label: 'Migrations', value: 19, suffix: '', description: 'Forward-only SQL migrations' },
+      { label: '.NET tests', value: 195, suffix: '', description: 'About 195, run against real PostgreSQL' },
+      { label: 'Concurrent retries', value: 100, suffix: '', description: 'Identical requests create one journal (test E5)' },
+    ],
+  },
   {
     id: 'expens_io_business',
     slug: 'expens-io-business',

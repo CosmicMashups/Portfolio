@@ -10,6 +10,17 @@ export interface ImpactMilestone {
 /** Curated milestones; titles align with registry entries. */
 export const IMPACT_MILESTONES: ImpactMilestone[] = [
   {
+    projectId: 'ledg_io',
+    year: 'Dec 2026',
+    impact:
+      'Multi-company double-entry accounting system that can prove its books were not changed: ledger rules in PostgreSQL, SHA-256 hash chains, idempotent posting and a drilled backup restore.',
+    metrics: [
+      { label: 'Idempotency test', value: '100 requests, 1 journal' },
+      { label: 'Trial balance', value: '0.39 s at 10M lines (local)' },
+      { label: 'Tests', value: '~195 .NET + web' },
+    ],
+  },
+  {
     projectId: 'purch_io',
     year: 'Aug–Sep 2026',
     impact:

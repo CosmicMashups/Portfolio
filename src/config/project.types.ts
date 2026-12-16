@@ -8,6 +8,7 @@ export type ProjectId =
   | 'schedul_io'
   | 'sell_io'
   | 'purch_io'
+  | 'ledg_io'
 
 export type VizKind =
   | 'arimarket'
