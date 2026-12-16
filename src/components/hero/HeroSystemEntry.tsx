@@ -162,7 +162,7 @@ export function HeroSystemEntry() {
         />
         {/* Subtle bottom-only darken so the wordmark overlapping the lower third stays
             legible, without washing the whole photo in a translucent tint. */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-base)]/70 via-transparent via-40% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-base)]/95 via-[var(--color-bg-base)]/55 via-50% to-transparent sm:from-[var(--color-bg-base)]/70 sm:via-transparent sm:via-40%" />
       </div>
       <div className="absolute inset-0 -z-10 bg-[var(--color-bg-base)]" />
 
