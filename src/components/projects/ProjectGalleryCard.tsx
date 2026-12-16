@@ -172,7 +172,7 @@ export function ProjectGalleryCard({ project, index }: { project: ProjectEntry; 
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-xs text-[var(--color-accent-primary)] hover:underline"
                 >
-                  Live <ExternalLink className="h-3 w-3" aria-hidden />
+                  {project.liveLabel ?? 'Live'} <ExternalLink className="h-3 w-3" aria-hidden />
                 </a>
               ) : null}
               {manuscriptUrl ? (

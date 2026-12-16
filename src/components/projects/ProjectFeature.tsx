@@ -178,7 +178,7 @@ export function ProjectFeature({ project, index }: { project: ProjectEntry; inde
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-xs text-[var(--accent-primary)] hover:underline"
           >
-            Live site <ExternalLink className="h-3 w-3" aria-hidden />
+            {project.liveLabel ?? 'Live site'} <ExternalLink className="h-3 w-3" aria-hidden />
           </a>
         ) : null}
         {project.repoUrl ? (

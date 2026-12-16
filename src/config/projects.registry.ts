@@ -30,6 +30,8 @@ export interface ProjectEntry {
   repoUrl?: string
   /** Public deployed app (GitHub Pages, etc.) */
   liveUrl?: string
+  /** Overrides the default 'Live site' link label (for example a staging deployment). */
+  liveLabel?: string
   complexity: 'high' | 'medium' | 'low'
   problem: string
   solution: string

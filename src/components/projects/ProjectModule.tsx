@@ -171,7 +171,7 @@ export const ProjectModule = memo(function ProjectModule({ project, index = 0, r
                         rel="noreferrer"
                         className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs text-[var(--accent-primary)] hover:underline"
                       >
-                        Live site <ExternalLink className="h-3 w-3" aria-hidden />
+                        {project.liveLabel ?? 'Live site'} <ExternalLink className="h-3 w-3" aria-hidden />
                       </a>
                     ) : null}
                     {project.repoUrl ? (
