@@ -48,15 +48,26 @@ export function ManifestoSection() {
         },
       })
 
-      // Diagonal path: starts upper-right at a moderate size, travels down-left
-      // through the center at its largest, then continues down well clear of
-      // the quote's own text block so it never overlaps on exit.
-      tl.fromTo(
-        insetRef.current,
-        { x: '28vw', y: '-26vh', scale: 0.55, autoAlpha: 0.9 },
-        { x: '-4vw', y: '2vh', scale: 1.2, autoAlpha: 1, duration: 0.5, ease: 'none' },
-        0,
-      ).to(insetRef.current, { x: 0, y: '44vh', scale: 0.22, autoAlpha: 1, duration: 0.5, ease: 'none' }, 0.5)
+      const mm = gsap.matchMedia()
+      // Desktop / tablet: diagonal path through the centre of the quote.
+      mm.add('(min-width: 640px)', () => {
+        tl.fromTo(
+          insetRef.current,
+          { x: '28vw', y: '-26vh', scale: 0.55, autoAlpha: 0.9 },
+          { x: '-4vw', y: '2vh', scale: 1.2, autoAlpha: 1, duration: 0.5, ease: 'none' },
+          0,
+        ).to(insetRef.current, { x: 0, y: '44vh', scale: 0.22, autoAlpha: 1, duration: 0.5, ease: 'none' }, 0.5)
+      })
+      // Phone: the quote fills the screen, so the photo stays in the clear band above
+      // it, then drifts up and fades out. It never crosses the text.
+      mm.add('(max-width: 639px)', () => {
+        tl.fromTo(
+          insetRef.current,
+          { x: '22vw', y: '-33vh', scale: 0.5, autoAlpha: 0.9 },
+          { x: 0, y: '-34vh', scale: 0.8, autoAlpha: 1, duration: 0.5, ease: 'none' },
+          0,
+        ).to(insetRef.current, { x: '-18vw', y: '-40vh', scale: 0.5, autoAlpha: 0, duration: 0.5, ease: 'none' }, 0.5)
+      })
     }, sectionRef)
 
     return () => ctx.revert()
@@ -70,7 +81,7 @@ export function ManifestoSection() {
       <div className="sticky top-0 flex h-svh w-full items-center justify-center overflow-hidden px-[var(--shell-gutter-sm)] pt-[var(--shell-header-height)] sm:px-[var(--shell-gutter-md)] lg:px-[var(--shell-gutter-lg)]">
         <TopographicTexture />
 
-        <h2 className="relative z-0 max-w-6xl text-center font-[var(--font-display)] text-[clamp(2.75rem,9vw,7.5rem)] uppercase leading-[0.95] tracking-[-0.01em] text-[var(--color-text-primary)]">
+        <h2 className="relative z-0 max-w-6xl text-center font-[var(--font-display)] text-[clamp(2.25rem,9vw,7.5rem)] uppercase leading-[0.95] tracking-[-0.01em] text-[var(--color-text-primary)]">
           <span className="text-[var(--color-accent-primary)]">Challenging the limits</span>, shipping systems that hold up under real
           use, bringing <span className="text-[var(--color-accent-primary)]">the rigor</span> to every release.
         </h2>
