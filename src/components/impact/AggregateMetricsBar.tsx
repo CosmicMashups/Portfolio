@@ -20,7 +20,7 @@ export function AggregateMetricsBar() {
 
   return (
     <motion.div
-      className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+      className="mb-10 grid grid-cols-2 gap-3 lg:grid-cols-5"
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: reduce ? 0 : 0.06 } },
@@ -30,7 +30,7 @@ export function AggregateMetricsBar() {
       viewport={{ once: true, margin: '-8% 0px' }}
     >
       {items.map((it) => (
-        <motion.div key={it.key} variants={fadeInUp}>
+        <motion.div key={it.key} variants={fadeInUp} className="last:col-span-2 lg:last:col-span-1">
           <BorderTrace className="rounded-xl">
             <div className="rounded-xl border border-[var(--global-border)] bg-[var(--global-surface)]/55 px-3 py-3 md:py-3.5">
               <KineticCounter value={it.value} suffix={it.suffix} decimals={it.decimals} className="text-xl md:text-2xl" />
