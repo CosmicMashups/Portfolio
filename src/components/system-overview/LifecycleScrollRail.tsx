@@ -232,6 +232,11 @@ export function LifecycleScrollRail() {
             </div>
           </div>
         </div>
+        {/* Black fade behind the text panel so scrolled images never reduce its legibility. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/4 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/85 to-transparent"
+        />
         {/* Keeps the active card's accent subtly present in the ambient background. */}
         <div
           className="pointer-events-none absolute inset-0 -z-10 opacity-20 transition-colors duration-500"
