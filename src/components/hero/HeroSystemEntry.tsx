@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { ArrowUpRight, FileText, ChevronDown } from 'lucide-react'
 import { useGSAP } from '@gsap/react'
-import { fadeInUp, motionEase } from '@/lib/motion/presets'
+import { fadeInUp } from '@/lib/motion/presets'
 import { usePrefersReducedMotion } from '@/app/providers/usePrefersReducedMotion'
 import { PROJECTS } from '@/config/projects.registry'
 import { RESUME_PDF_URL } from '@/config/resume'
@@ -175,29 +175,23 @@ export function HeroSystemEntry() {
 
       <TopographicTexture />
 
-      {/* Top status strip */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: motionEase }}
-        className="relative z-10 flex items-center justify-between px-[var(--shell-gutter-sm)] pt-24 sm:px-[var(--shell-gutter-md)] sm:pt-28 lg:px-[var(--shell-gutter-lg)] lg:pt-32 [@media(max-height:900px)]:pt-[4.5rem]!"
-      >
-        <span className="font-[var(--font-mono)] text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent-primary)]">
-          01 // Origin
-        </span>
-        <div className="hidden items-center gap-2 font-[var(--font-mono)] text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-primary)]/60 md:flex">
-          <span>Manila</span>
-          <span className="text-white/25">·</span>
-          <span>UTC+8</span>
-          <span className="text-white/25">·</span>
-          <span className="text-[var(--color-accent-primary)]">Available for High-Impact Roles</span>
-        </div>
-      </motion.div>
-
       {/* Wordmark overlapping the bottom third of the photo. pointer-events-none here (with
           pointer-events-auto on each interactive child below) so this full-width flex item
           doesn't sit over — and block hover on — the portrait's lower portion. */}
-      <div className="relative z-10 mt-auto flex flex-col gap-4 px-[var(--shell-gutter-sm)] pb-10 [@media(max-height:900px)]:gap-3 [@media(max-height:900px)]:pb-5! pointer-events-none sm:px-[var(--shell-gutter-md)] lg:px-[var(--shell-gutter-lg)] lg:pb-14">
+      <div className="relative z-10 mt-auto flex flex-col gap-4 px-[var(--shell-gutter-sm)] pb-16 [@media(max-height:900px)]:gap-3 [@media(max-height:900px)]:pb-12! pointer-events-none sm:px-[var(--shell-gutter-md)] lg:px-[var(--shell-gutter-lg)] lg:pb-24">
+        <motion.div
+          initial={reduce ? false : 'hidden'}
+          animate="show"
+          variants={fadeInUp}
+          className="flex flex-wrap items-center gap-2 font-[var(--font-mono)] text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-primary)]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]"
+        >
+          <span>Manila</span>
+          <span className="text-white/40">·</span>
+          <span>UTC+8</span>
+          <span className="text-white/40">·</span>
+          <span className="text-[var(--color-accent-primary)]">Available for High-Impact Roles</span>
+        </motion.div>
+
         <motion.h1
           ref={nameRef}
           initial={reduce ? false : 'hidden'}
@@ -212,7 +206,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="max-w-xl text-sm font-medium uppercase tracking-[0.1em] text-[var(--color-text-primary)]/80 sm:text-base"
+          className="max-w-xl text-sm font-medium uppercase tracking-[0.1em] text-[var(--color-text-primary)] [text-shadow:0_1px_12px_rgba(0,0,0,0.7)] sm:text-base"
         >
           Software / ML engineer
         </motion.p>
@@ -221,7 +215,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="max-w-xl text-base font-light leading-relaxed text-[var(--color-text-primary)]/85 sm:text-lg"
+          className="max-w-xl text-base font-normal leading-relaxed text-[var(--color-text-primary)] [text-shadow:0_1px_14px_rgba(0,0,0,0.8)] sm:text-lg"
         >
           I architect and ship machine learning systems, full-stack platforms, and offline-first mobile applications
           for real-world constraints.
@@ -231,7 +225,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="flex flex-wrap items-center gap-3 pt-1 font-[var(--font-mono)] text-xs text-[var(--color-text-primary)]/70"
+          className="flex flex-wrap items-center gap-3 pt-1 font-[var(--font-mono)] text-xs text-[var(--color-text-primary)]/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]"
         >
           <span className="inline-flex items-center gap-1.5">
             <strong className="text-sm font-semibold text-[var(--color-accent-primary)]">{PROJECTS.length}</strong> Shipped Systems
