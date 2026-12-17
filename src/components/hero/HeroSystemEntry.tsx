@@ -10,6 +10,7 @@ import { RESUME_PDF_URL } from '@/config/resume'
 import { smoothScrollTo } from '@/lib/motion/gsapScroll'
 import { gsap } from '@/lib/motion/gsapScroll'
 import { TopographicTexture } from '@/components/hero/TopographicTexture'
+import { FluidReveal } from '@/components/hero/FluidReveal'
 
 import mainPortraitUrl from '@/assets/main.png'
 import mainAltPortraitUrl from '@/assets/main_alt.png'
@@ -52,6 +53,7 @@ const SPLASH_MASK_IMAGE = [
 export function HeroSystemEntry() {
   const reduce = usePrefersReducedMotion()
   const [revealing, setRevealing] = useState(false)
+  const [fluidStatus, setFluidStatus] = useState<'pending' | 'ready' | 'failed'>('pending')
   const frameRef = useRef<HTMLDivElement>(null)
   const altImgRef = useRef<HTMLImageElement>(null)
   const nameRef = useRef<HTMLHeadingElement>(null)
@@ -146,20 +148,25 @@ export function HeroSystemEntry() {
           alt="Yuri Brown"
           className="absolute inset-0 h-full w-full object-cover object-top"
         />
-        <img
-          ref={altImgRef}
-          src={mainAltPortraitUrl}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-100"
-          style={{
-            opacity: revealing ? 1 : 0,
-            // Hard-edged splash blob (no soft falloff), built from several overlapping
-            // circles unioned via mask layering — see SPLASH_MASK_IMAGE above.
-            maskImage: SPLASH_MASK_IMAGE,
-            WebkitMaskImage: SPLASH_MASK_IMAGE,
-          }}
-        />
+        {/* Primary reveal: a pointer-driven fluid sim that carries the serious photo in as a
+            swirling, folding liquid edge. */}
+        {!reduce && <FluidReveal src={mainAltPortraitUrl} onStatus={setFluidStatus} />}
+        {/* Fallback (reduced motion, or WebGL2 / float render targets unavailable): the
+            static circle-cluster splash mask following the cursor. */}
+        {(reduce || fluidStatus === 'failed') && (
+          <img
+            ref={altImgRef}
+            src={mainAltPortraitUrl}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-100"
+            style={{
+              opacity: revealing ? 1 : 0,
+              maskImage: SPLASH_MASK_IMAGE,
+              WebkitMaskImage: SPLASH_MASK_IMAGE,
+            }}
+          />
+        )}
         {/* Subtle bottom-only darken so the wordmark overlapping the lower third stays
             legible, without washing the whole photo in a translucent tint. */}
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-base)]/95 via-[var(--color-bg-base)]/55 via-50% to-transparent sm:from-[var(--color-bg-base)]/70 sm:via-transparent sm:via-40%" />
