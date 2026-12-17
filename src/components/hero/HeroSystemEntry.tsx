@@ -126,7 +126,7 @@ export function HeroSystemEntry() {
           cursor — not a plain circle, not a full-image crossfade. */}
       <div
         ref={frameRef}
-        className="absolute inset-y-0 right-0 w-full sm:w-[72%] md:w-[60%] lg:w-[52%]"
+        className="absolute inset-y-0 right-0 w-full sm:w-[72%] md:w-[60%] portrait:w-full lg:w-[52%] lg:portrait:w-[60%]"
         onMouseEnter={() => setRevealing(true)}
         onMouseLeave={() => setRevealing(false)}
         onMouseMove={handlePointerMove}

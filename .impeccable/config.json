@@ -23,6 +23,15 @@
         ],
         "createdAt": "2026-09-07T01:42:34.171Z",
         "reason": "pre-existing .exp-grid-bg on the Expens.io dashboard hero (not touched this session) — intentional graph-paper texture for a fintech dashboard mockup, domain-appropriate, not generic filler"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/hero/FluidReveal.tsx"
+        ],
+        "createdAt": "2026-12-17T09:28:27.130Z",
+        "reason": "assistant: false positive; off-DOM new Image() decoding a prop URL into a WebGL texture, not a rendered img tag"
       }
     ]
   }
