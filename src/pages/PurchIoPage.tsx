@@ -1,3 +1,5 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -211,7 +213,19 @@ export function PurchIoPage() {
       </Section>
 
       {/* Interactive Vertical Explorer */}
-      <Section id="purch-verticals" kicker="// ADAPTIVE WORKFLOWS" title="Interactive vertical preview: configuration over code forks">
+            <CsStage
+        project="purch_io"
+        label="One item model, three shapes"
+        note="Variants, combos and loose weight."
+        ratio={2.3}
+        items={[
+          { shot: cs("purch_io", "05"), x: 10, y: 30, w: 32, z: 1, rot: -6, mw: 84 },
+          { shot: cs("purch_io", "06"), x: 33, y: 8, w: 32, z: 2, rot: 3, drift: 10, mw: 84 },
+          { shot: cs("purch_io", "07"), x: 56, y: 22, w: 32, z: 3, rot: -2, drift: 20, mw: 84 },
+        ]}
+      />
+
+<Section id="purch-verticals" kicker="// ADAPTIVE WORKFLOWS" title="Interactive vertical preview: configuration over code forks">
         <div className="flex flex-wrap gap-2 border-b border-[var(--global-border)] pb-4">
           {VERTICALS.map((v) => {
             const Icon = v.icon
@@ -374,7 +388,18 @@ export function PurchIoPage() {
       </Section>
 
       {/* Regulatory & Retail Compliance */}
-      <Section id="purch-compliance" kicker="// REGULATORY COMPLIANCE" title="BIR receipts, Senior/PWD discounts & Philippine retail norms">
+            <CsStage
+        project="purch_io"
+        label="A sale, start to receipt"
+        ratio={2.3}
+        items={[
+          { shot: cs("purch_io", "02"), x: 2, y: 0, w: 30, z: 1, mw: 86 },
+          { shot: cs("purch_io", "03"), x: 35, y: 14, w: 30, z: 2, drift: 12, mw: 86 },
+          { shot: cs("purch_io", "04"), x: 68, y: 28, w: 30, z: 3, drift: 22, mw: 86 },
+        ]}
+      />
+
+<Section id="purch-compliance" kicker="// REGULATORY COMPLIANCE" title="BIR receipts, Senior/PWD discounts & Philippine retail norms">
         <div className="grid gap-5 md:grid-cols-3">
           <TiltCard>
             <div className="h-full p-6">
@@ -466,6 +491,7 @@ export function PurchIoPage() {
           </Link>
         </div>
       </Section>
+      <CsStrip project="purch_io" />
     </main>
   )
 }

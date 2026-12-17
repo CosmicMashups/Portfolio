@@ -1,3 +1,5 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -154,7 +156,20 @@ export function ExpensIoBusinessPage() {
         </div>
       </Section>
 
-      <Section id="expens-business-decisions" kicker="// ENGINEERING DECISIONS" title="Real access control, not cosmetic">
+            <CsStage
+        project="expens_io_business"
+        label="Request to purchase order"
+        note="Four approvals, no spreadsheets."
+        ratio={2}
+        items={[
+          { shot: cs("expens_io_business", "02"), x: 1, y: 0, w: 30, z: 1, mw: 90 },
+          { shot: cs("expens_io_business", "06"), x: 23, y: 14, w: 30, z: 2, drift: 8, mw: 90 },
+          { shot: cs("expens_io_business", "07"), x: 45, y: 28, w: 30, z: 3, drift: 16, mw: 90 },
+          { shot: cs("expens_io_business", "08"), x: 67, y: 42, w: 31, z: 4, drift: 24, mw: 90 },
+        ]}
+      />
+
+<Section id="expens-business-decisions" kicker="// ENGINEERING DECISIONS" title="Real access control, not cosmetic">
         <div className="grid gap-5 md:grid-cols-2">
           {project.decisions.map((d) => (
             <TiltCard key={d.title}>
@@ -170,7 +185,17 @@ export function ExpensIoBusinessPage() {
         </div>
       </Section>
 
-      <Section id="expens-business-stack" kicker="// STACK" title="Chosen for auditability, not novelty">
+            <CsStage
+        project="expens_io_business"
+        label="Who delivers, what is on hand"
+        ratio={2.4}
+        items={[
+          { shot: cs("expens_io_business", "09"), x: 6, y: 4, w: 36, z: 1 },
+          { shot: cs("expens_io_business", "10"), x: 50, y: 26, w: 31, z: 2, drift: 14, mw: 82 },
+        ]}
+      />
+
+<Section id="expens-business-stack" kicker="// STACK" title="Chosen for auditability, not novelty">
         <div className="grid gap-4 sm:grid-cols-2">
           {project.stack.map((s) => (
             <div key={s.name} className="rounded-xl border border-[var(--global-border)] p-5">
@@ -203,6 +228,7 @@ export function ExpensIoBusinessPage() {
           </Link>
         </div>
       </Section>
+      <CsStrip project="expens_io_business" />
     </main>
   )
 }

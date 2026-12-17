@@ -1,3 +1,5 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Lock, Radio, Users } from 'lucide-react'
@@ -101,7 +103,21 @@ export function SchedulIoPage() {
         </div>
       </Section>
 
-      <Section id="schedul-architecture" kicker="// ARCHITECTURE" title="Package-by-domain modular monolith">
+            <CsStage
+        project="schedul_io"
+        label="Three roles, three apps"
+        note="Staff, patients and doctors each get their own."
+        ratio={1.7}
+        items={[
+          { shot: cs("schedul_io", "01"), x: 1, y: 10, w: 33, z: 1, mw: 92 },
+          { shot: cs("schedul_io", "03"), x: 8, y: 58, w: 26, z: 2, drift: 12, mw: 78 },
+          { shot: cs("schedul_io", "08"), x: 37, y: 0, w: 30, z: 1, drift: 6, mw: 88 },
+          { shot: cs("schedul_io", "09"), x: 44, y: 46, w: 26, z: 2, drift: 20, mw: 78 },
+          { shot: cs("schedul_io", "10"), x: 70, y: 26, w: 29, z: 1, drift: 14, mw: 88 },
+        ]}
+      />
+
+<Section id="schedul-architecture" kicker="// ARCHITECTURE" title="Package-by-domain modular monolith">
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
           <div className="space-y-4">
             <p className="text-[var(--global-text-muted)]">{project.architectureSummary}</p>
@@ -174,6 +190,7 @@ export function SchedulIoPage() {
           </Link>
         </div>
       </Section>
+      <CsStrip project="schedul_io" />
     </main>
   )
 }

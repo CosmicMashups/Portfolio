@@ -1,3 +1,5 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -612,7 +614,17 @@ export default function AriMarketDeepDive() {
           </div>
         </RevealSection>
 
-        <RevealSection>
+                <CsStage
+          project="arimarket"
+          label="Forecasts you can read at a glance"
+          ratio={2.1}
+          items={[
+            { theme: [cs("arimarket", "04"), cs("arimarket", "01")], x: 2, y: 4, w: 52, z: 1 },
+            { shot: cs("arimarket", "02"), x: 58, y: 30, w: 38, z: 2, drift: 16, mw: 88 },
+          ]}
+        />
+
+<RevealSection>
           <h2 className="ari-display text-3xl font-bold text-white">Challenges & Engineering Decisions</h2>
           <div className="mt-6 space-y-8 border-l border-[#1E2D45] pl-6">
             <TimelineItem
@@ -670,7 +682,9 @@ export default function AriMarketDeepDive() {
           </div>
         </RevealSection>
 
-        <RevealSection className="ari-gridbg rounded-2xl border border-[#1E2D45] bg-[#0B0F19] text-center">
+                <CsStrip project="arimarket" />
+
+<RevealSection className="ari-gridbg rounded-2xl border border-[#1E2D45] bg-[#0B0F19] text-center">
           <h2 className="ari-display text-4xl font-bold text-white">What&apos;s Next for AriMarket</h2>
           <p className="ari-display mx-auto mt-4 max-w-4xl leading-relaxed text-[#B9C9DD]">
             AriMarket proved the concept: commodity price forecasting is practical and useful at the local level. The

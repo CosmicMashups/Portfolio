@@ -1,3 +1,5 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect } from 'react'
 import { HeroBand } from './HeroBand'
 import { ProblemSection } from './ProblemSection'
@@ -172,8 +174,25 @@ export function MashHubProjectPage() {
         <ProblemSection />
         <FuzzyEngineSection />
         <ArchitectureDiagram />
+        <div className="mx-auto max-w-6xl px-4 py-6">
+          <CsStage
+            project="mashhub"
+            label="Pick a track, see what mixes"
+            note="Dark by default, light when you want it."
+            ratio={2}
+            items={[
+              { theme: [cs("mashhub", "01"), cs("mashhub", "05")], x: 2, y: 6, w: 48, z: 1 },
+              { shot: cs("mashhub", "04"), x: 52, y: 0, w: 28, z: 2, drift: 14, mw: 80 },
+              { shot: cs("mashhub", "08"), x: 82, y: 6, w: 11, z: 3, drift: 8, mw: 36 },
+              { shot: cs("mashhub", "09"), x: 87, y: 34, w: 11, z: 4, drift: 22, mw: 36 },
+            ]}
+          />
+        </div>
         <FeatureGrid />
         <LiveDemoWidget />
+        <div className="mx-auto max-w-6xl px-4 pb-8">
+          <CsStrip project="mashhub" />
+        </div>
         <ResearchFooter />
       </main>
     </div>

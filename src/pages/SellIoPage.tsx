@@ -1,3 +1,5 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -187,6 +189,19 @@ export function SellIoPage() {
         </div>
       </Section>
 
+      <CsStage
+        project="sell_io"
+        label="On the shop floor"
+        note="Kiosk first, staff assist when it is needed."
+        ratio={2.1}
+        items={[
+          { shot: cs("sell_io", "05"), x: 1, y: 8, w: 48, z: 2 },
+          { shot: cs("sell_io", "03"), x: 52, y: 0, w: 30, z: 1, drift: 12, mw: 90 },
+          { shot: cs("sell_io", "09"), x: 72, y: 40, w: 27, z: 3, drift: 24, mw: 84 },
+          { shot: cs("sell_io", "04"), x: 47, y: 56, w: 24, z: 4, drift: 6, mw: 78 },
+        ]}
+      />
+
       {/* Dual-Layer Inventory Architecture */}
       <Section id="sell-ledger" kicker="// INVENTORY ENGINE" title="Append-only ledger as the single source of truth">
         <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
@@ -251,6 +266,14 @@ export function SellIoPage() {
       </Section>
 
       {/* Core Architectural Pillars */}
+      <CsStage
+        project="sell_io"
+        label="Stock, before and after"
+        note="Drag to watch the ledger settle."
+        ratio={1.7}
+        items={[{ compare: [cs("sell_io", "07"), cs("sell_io", "08")], labels: ["Before", "After"], focus: [{ x: 61.5, y: 66, w: 11, h: 9 }], x: 14, y: 0, w: 72, mw: 100 }]}
+      />
+
       <Section id="sell-pillars" kicker="// SYSTEM CAPABILITIES" title="Engineered for high-volume retail resilience">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <TiltCard>
@@ -581,6 +604,7 @@ export function SellIoPage() {
           </Link>
         </div>
       </Section>
+      <CsStrip project="sell_io" />
     </main>
   )
 }

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowUpRight,
@@ -466,6 +468,23 @@ export function LedgIoPage() {
           </div>
         </section>
 
+        <section className="lg-section" aria-label="Product screens">
+          <div className="lg-wrap">
+            <CsStage
+              project="ledg_io"
+              label="The product"
+              note="A ledger that reads like a ledger."
+              ratio={2.2}
+              items={[
+                { shot: cs("ledg_io", "01"), x: 1, y: 6, w: 46, z: 2 },
+                { shot: cs("ledg_io", "03"), x: 54, y: 0, w: 28, z: 1, drift: 14, mw: 92 },
+                { shot: cs("ledg_io", "04"), x: 74, y: 49, w: 24, z: 3, drift: 26, mw: 84 },
+                { shot: cs("ledg_io", "05"), x: 50, y: 55, w: 26, z: 4, drift: 8, mw: 88 },
+              ]}
+            />
+          </div>
+        </section>
+
         <section id="lg-tamper" className="lg-section">
           <div className="lg-wrap">
             <Reveal>
@@ -478,6 +497,15 @@ export function LedgIoPage() {
             <div style={{ marginTop: '1.5rem' }}>
               <TamperTest />
             </div>
+            <CsStage
+              project="ledg_io"
+              label="Proof, from the real app"
+              note="Drag to see the chain break."
+              ratio={1.7}
+              items={[
+                { compare: [cs("ledg_io", "02"), cs("ledg_io", "10")], labels: ["Intact", "Tampered"], focus: [{ x: 17, y: 28, w: 60, h: 28 }], x: 14, y: 0, w: 72, mw: 100 },
+              ]}
+            />
           </div>
         </section>
 
@@ -602,9 +630,7 @@ export function LedgIoPage() {
               ))}
             </ol>
 
-            <div className="lg-slot" style={{ marginTop: '2rem' }}>
-              Screenshots with test data will be added here.
-            </div>
+            <CsStrip project="ledg_io" />
 
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '1rem', marginTop: '2rem', alignItems: 'center' }}>
               <Link to="/#projects" className="lg-btn">

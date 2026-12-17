@@ -1,7 +1,9 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, Ban, Eye, EyeOff, FileText, RotateCcw, ShieldCheck, Users } from 'lucide-react'
+import { ArrowUpRight, Ban, Eye, EyeOff, FileText, RotateCcw, ShieldCheck } from 'lucide-react'
 import { useThemeAccent } from '@/app/providers/useThemeAccent'
 import { usePrefersReducedMotion } from '@/app/providers/usePrefersReducedMotion'
 import { KineticCounter } from '@/components/ui/KineticCounter'
@@ -326,7 +328,24 @@ export function PayrollPhPage() {
           </div>
         </section>
 
-        <section id="pp-payslip" className="pp-section" style={{ background: 'var(--pp-chip)' }}>
+                <section className="pp-section" aria-label="Product screens">
+          <div className="pp-wrap">
+            <CsStage
+              project="payrollph"
+              label="Payroll, step by step"
+              note="From headcount to a closed run."
+              ratio={1.9}
+              items={[
+                { shot: cs("payrollph", "03"), x: 1, y: 0, w: 34, z: 1, mw: 94 },
+                { shot: cs("payrollph", "04"), x: 22, y: 14, w: 34, z: 2, drift: 8, mw: 94 },
+                { shot: cs("payrollph", "01"), x: 42, y: 28, w: 34, z: 3, drift: 16, mw: 94 },
+                { shot: cs("payrollph", "02"), x: 63, y: 42, w: 34, z: 4, drift: 24, mw: 94 },
+              ]}
+            />
+          </div>
+        </section>
+
+<section id="pp-payslip" className="pp-section" style={{ background: 'var(--pp-chip)' }}>
           <div className="pp-wrap">
             <Reveal>
               <p className="pp-eyebrow">Walk through a cutoff</p>
@@ -338,7 +357,19 @@ export function PayrollPhPage() {
           </div>
         </section>
 
-        <section id="payrollph-scope" className="pp-section">
+                <section className="pp-section" aria-label="Product screens">
+          <div className="pp-wrap">
+            <CsStage
+              project="payrollph"
+              label="What the employee sees"
+              note="Net pay, line by line."
+              ratio={2.2}
+              items={[{ shot: cs("payrollph", "09"), x: 4, y: 0, w: 66, z: 1 }]}
+            />
+          </div>
+        </section>
+
+<section id="payrollph-scope" className="pp-section">
           <div className="pp-wrap">
             <Reveal>
               <p className="pp-eyebrow">Project scope</p>
@@ -427,10 +458,7 @@ export function PayrollPhPage() {
               ))}
             </div>
 
-            <div className="pp-slot" style={{ marginTop: '2rem' }}>
-              <Users size={18} aria-hidden style={{ verticalAlign: '-3px', marginRight: '.4rem' }} />
-              Screenshots with test data will be added here.
-            </div>
+            <CsStrip project="payrollph" />
 
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '1rem', marginTop: '2rem', alignItems: 'center' }}>
               <Link to="/#projects" className="pp-btn">

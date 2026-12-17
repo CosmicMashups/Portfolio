@@ -1,3 +1,5 @@
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -383,7 +385,19 @@ export function PocketPTPage() {
           </div>
         </section>
 
-        <section
+                <CsStage
+          project="pocketpt"
+          label="Pain, as the app sees it"
+          note="Low, moderate, severe."
+          ratio={1.7}
+          items={[
+            { shot: cs("pocketpt", "05"), x: 12, y: 4, w: 22, z: 1, mw: 56 },
+            { shot: cs("pocketpt", "04"), x: 39, y: 0, w: 22, z: 2, drift: 14, mw: 56 },
+            { shot: cs("pocketpt", "06"), x: 66, y: 8, w: 22, z: 1, drift: 24, mw: 56 },
+          ]}
+        />
+
+<section
           id="pocketpt-architecture"
           className="scroll-mt-[calc(var(--shell-header-height)+2rem)] border-b border-[var(--pkt-border)] py-14 sm:py-20"
         >
@@ -543,7 +557,18 @@ export function PocketPTPage() {
           </div>
         </section>
 
-        <section
+                <CsStage
+          project="pocketpt"
+          label="Form feedback, then the report"
+          ratio={1.45}
+          items={[
+            { shot: cs("pocketpt", "01"), x: 8, y: 0, w: 30, z: 2, mw: 64 },
+            { shot: cs("pocketpt", "03"), x: 46, y: 18, w: 23, z: 1, rot: 3, drift: 14, mw: 56 },
+            { shot: cs("pocketpt", "02"), x: 74, y: 4, w: 19, z: 1, drift: 24, mw: 50 },
+          ]}
+        />
+
+<section
           id="pocketpt-challenges"
           className="scroll-mt-[calc(var(--shell-header-height)+2rem)] border-b border-[var(--pkt-border)] py-14 sm:py-20"
         >
@@ -759,6 +784,7 @@ export function PocketPTPage() {
             </div>
           </div>
         </section>
+        <CsStrip project="pocketpt" />
       </main>
     </div>
   )

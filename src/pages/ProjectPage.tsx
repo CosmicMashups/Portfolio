@@ -30,6 +30,8 @@ import { SellIoPage } from '@/pages/SellIoPage'
 import { PurchIoPage } from '@/pages/PurchIoPage'
 import { LedgIoPage } from '@/pages/LedgIoPage'
 import { PayrollPhPage } from '@/pages/PayrollPhPage'
+import { CsStage, CsStrip } from '@/components/projects/cs/CsKit'
+import { cs } from '@/config/caseShots'
 import { useThemeAccent } from '@/app/providers/useThemeAccent'
 import { usePrefersReducedMotion } from '@/app/providers/usePrefersReducedMotion'
 import { useTechnicalView } from '@/app/providers/useTechnicalView'
@@ -311,6 +313,19 @@ function RegistrarSystemPage() {
         </div>
       </section>
 
+            <CsStage
+        project="registrar"
+        label="Two portals, one record"
+        note="What the family sees, and what the registrar sees."
+        ratio={2.1}
+        items={[
+          { shot: cs("registrar", "03"), x: 1, y: 14, w: 36, z: 2 },
+          { shot: cs("registrar", "02"), x: 28, y: 52, w: 24, z: 3, drift: 14, mw: 80 },
+          { shot: cs("registrar", "01"), x: 61, y: 0, w: 36, z: 2, drift: 10 },
+          { shot: cs("registrar", "04"), x: 53, y: 49, w: 24, z: 3, drift: 22, mw: 80 },
+        ]}
+      />
+
       <section id="registrar-engineering" className="space-y-6">
         <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">Engineering decisions</h2>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -364,6 +379,14 @@ function RegistrarSystemPage() {
         </div>
       </section>
 
+            <CsStage
+        project="registrar"
+        label="Status, before and after"
+        note="Drag to see a request move."
+        ratio={1.7}
+        items={[{ compare: [cs("registrar", "05"), cs("registrar", "06")], labels: ["Before", "After"], focus: [{ x: 70, y: 20, w: 12, h: 7 }], x: 14, y: 0, w: 72, mw: 100 }]}
+      />
+
       <section id="registrar-context" className="pb-4">
         <Panel className="relative mx-auto max-w-3xl space-y-5 bg-[var(--color-bg-elevated)]">
           <h2 className="text-xl font-semibold text-[var(--color-text-primary)]">
@@ -407,6 +430,7 @@ function RegistrarSystemPage() {
           </div>
         </Panel>
       </section>
+      <CsStrip project="registrar" />
     </main>
   )
 }
@@ -1027,6 +1051,21 @@ function ExpensIoPage() {
           </div>
         </ExpensSection>
 
+                <CsStage
+          project="expens_io"
+          label="In your pocket, and on the desk"
+          note="Built for the phone first."
+          ratio={2}
+          items={[
+            { shot: cs("expens_io", "08"), x: 2, y: 8, w: 48, z: 1 },
+            { shot: cs("expens_io", "01"), x: 49, y: 26, w: 12.5, z: 2, rot: -8, drift: 10, mw: 40 },
+            { shot: cs("expens_io", "02"), x: 59, y: 10, w: 12.5, z: 3, rot: -4, drift: 18, mw: 40 },
+            { shot: cs("expens_io", "03"), x: 69, y: 2, w: 12.5, z: 4, drift: 6, mw: 40 },
+            { shot: cs("expens_io", "04"), x: 79, y: 10, w: 12.5, z: 3, rot: 4, drift: 18, mw: 40 },
+            { shot: cs("expens_io", "05"), x: 86, y: 26, w: 12.5, z: 2, rot: 8, drift: 10, mw: 40 },
+          ]}
+        />
+
         <section
           id="expens-metrics"
           className="scroll-mt-[calc(var(--shell-header-height)+2rem)] rounded-2xl border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]/60 py-12 sm:py-16"
@@ -1140,6 +1179,7 @@ function ExpensIoPage() {
             </div>
           </div>
         </ExpensSection>
+        <CsStrip project="expens_io" />
       </main>
     </div>
   )
