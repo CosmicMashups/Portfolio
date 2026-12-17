@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage + rail sample (design only)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="/node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+:root{--bg:#0b0b0b;--ink:#f2ede4;--mut:#8d887f;--line:#252320;--acc:#ff6b1a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 Inter,sans-serif;min-height:100vh;padding:48px 56px}
+.mono{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:56px;max-width:1360px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:baseline;max-width:1360px;margin:0 auto 28px;color:var(--mut)}
+.title{font:300 clamp(48px,6vw,88px)/.95 Fraunces,serif;letter-spacing:-.025em}
+.title em{color:var(--acc);font-style:italic}
+.brief{max-width:380px;color:var(--mut);margin-top:14px}
+.meta{margin-top:14px;color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.stage{position:relative;height:560px;display:flex;align-items:center;justify-content:center;gap:28px;perspective:1400px}
+.dev{position:relative;flex:none;border:1px solid #2e2b27;background:#151413;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -20px #000;will-change:transform}
+.dev .bar{height:22px;display:flex;gap:5px;align-items:center;padding:0 10px;border-bottom:1px solid #2e2b27}
+.dev .bar i{width:7px;height:7px;border-radius:50%;background:#333}
+.dev img{display:block;width:100%;height:auto}
+.phone{border-radius:26px;border:5px solid #26231f;background:#000}
+.phone img{border-radius:20px}
+.thumbs{display:flex;gap:10px;margin-top:28px;justify-content:center}
+.thumbs button{all:unset;cursor:pointer;width:84px;border:1px solid var(--line);border-radius:4px;overflow:hidden;opacity:.45;transition:opacity .25s,transform .25s,border-color .25s}
+.thumbs button:hover{opacity:.85;transform:translateY(-3px)}
+.thumbs button.on{opacity:1;border-color:var(--acc)}
+.thumbs img{display:block;width:100%}
+.cap{text-align:center;color:var(--mut);margin-top:12px;height:16px}
+.rail{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.rail button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);color:var(--mut);font:300 22px/1 Fraunces,serif;transition:color .25s,transform .3s}
+.rail button span{font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.15em}
+.rail button:hover{color:var(--ink);transform:translateX(8px)}
+.rail button.on{color:var(--ink);transform:translateX(14px);font-style:italic}
+.rail button.on span{color:var(--acc)}
+.cta{margin-top:28px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="head mono"><span>04 // Selected work</span><span>Design sample, not the live site</span></div>
+<div class="wrap">
+  <div>
+    <div class="top">
+      <div>
+        <p class="mono" style="color:var(--acc)" id="kick"></p>
+        <h2 class="title" id="ttl"></h2>
+        <p class="brief" id="brf"></p>
+        <p class="meta mono" id="mta"></p>
+      </div>
+      <a class="cta mono" href="#">Full case study</a>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="cap mono" id="cap"></p>
+  </div>
+  <nav class="rail" id="rail"></nav>
+</div>
+<script>
+var S='../../screenshots/';
+var P=[
+{n:'Ledg<em>.io</em>',k:'01 / Accounting',b:'A double-entry ledger that can prove its books were never changed.',m:'C# / PostgreSQL / React',type:'desk',
+ shots:[['ledg_io/ledg_io-01-journal-entry-grid.png','Journal entry'],['ledg_io/ledg_io-02-verify-books-intact.png','Verify books'],['ledg_io/ledg_io-03-trial-balance.png','Trial balance'],['ledg_io/ledg_io-10-tamper-detected.png','Tamper detected']]},
+{n:'Expens<em>.io</em>',k:'10 / Personal finance',b:'Expense tracking on phone and desktop, with AI-assisted insights.',m:'Flutter / Firebase',type:'mix',
+ shots:[['expens_io/expens_io-08-desktop-dashboard.png','Desktop dashboard'],['expens_io/expens_io-01-dashboard.png','Dashboard'],['expens_io/expens_io-03-reports.png','Reports'],['expens_io/expens_io-04-budget.png','Budget']]},
+{n:'Pocket<em>PT</em>',k:'04 / Health',b:'AI-guided rehabilitation with pose-aware feedback.',m:'Flutter / TensorFlow Lite',type:'phones',
+ shots:[['pocketpt/pocketpt-01-pose-session-skeleton.png','Pose session'],['pocketpt/pocketpt-02-dashboard-today.png','Today'],['pocketpt/pocketpt-03-clinical-report.png','Clinical report'],['pocketpt/pocketpt-07-assessment-summary.png','Assessment']]}
+];
+var cur=0,sel=0;
+var stage=document.getElementById('stage'),thumbs=document.getElementById('thumbs'),rail=document.getElementById('rail');
+P.forEach(function(p,i){var b=document.createElement('button');b.innerHTML=p.n+'<span>'+String(i+1).padStart(2,'0')+'</span>';b.onclick=function(){go(i)};rail.appendChild(b)});
+function dev(src,w,phone){var d=document.createElement('div');d.className='dev'+(phone?' phone':'');d.style.width=w+'px';
+ d.innerHTML=(phone?'':'<div class="bar"><i></i><i></i><i></i></div>')+'<img src="'+S+src+'" alt="">';return d}
+function layout(p,s){
+ stage.innerHTML='';var list=[];
+ var cur=p.shots[s][0];
+ if(p.type==='desk'){list.push(dev(cur,760))}
+ else if(p.type==='mix'){list.push(dev(p.shots[0][0],640));var ph=p.shots[s===0?1:s][0];list.push(dev(ph,200,true))}
+ else{var o=[(s+3)%4,s,(s+1)%4];o.forEach(function(k,j){list.push(dev(p.shots[k][0],j===1?240:190,true))})}
+ list.forEach(function(d){stage.appendChild(d)});
+ gsap.fromTo(list,{y:40,opacity:0,rotateY:-8},{y:0,opacity:1,rotateY:0,duration:.8,stagger:.09,ease:'power3.out'});
+ stage._l=list;
+}
+function build(p){
+ document.getElementById('kick').textContent=p.k;document.getElementById('ttl').innerHTML=p.n;
+ document.getElementById('brf').textContent=p.b;document.getElementById('mta').textContent=p.m;
+ thumbs.innerHTML='';
+ p.shots.forEach(function(sh,i){var b=document.createElement('button');b.innerHTML='<img src="'+S+sh[0]+'" alt="">';b.onclick=function(){pick(i)};thumbs.appendChild(b)});
+ mark();
+}
+function mark(){[].forEach.call(thumbs.children,function(b,i){b.className=i===sel?'on':''});[].forEach.call(rail.children,function(b,i){b.className=i===cur?'on':''});
+ document.getElementById('cap').textContent=P[cur].shots[sel][1]}
+function pick(i){sel=i;mark();layout(P[cur],sel)}
+function go(i){cur=i;sel=0;gsap.fromTo(['#ttl','#brf','#mta','#kick'],{y:18,opacity:0},{y:0,opacity:1,duration:.6,stagger:.06,ease:'power2.out'});build(P[i]);layout(P[i],0)}
+document.addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ (stage._l||[]).forEach(function(d,i){gsap.to(d,{x:x*(14+i*8),y:y*10,rotateY:x*5,rotateX:-y*3,duration:.9,ease:'power2.out',overwrite:'auto'})})});
+go(0);
+</script>
+</body>
+</html>
