@@ -101,7 +101,7 @@ export function HeroSystemEntry() {
   }, [reduce])
 
   return (
-    <header id="hero" className="relative flex min-h-svh w-full flex-col overflow-hidden bg-[var(--color-bg-base)]">
+    <header id="hero" className="relative flex min-h-[calc(100svh-var(--shell-header-height)-2.5rem)] w-full flex-col overflow-hidden bg-[var(--color-bg-base)] sm:min-h-[calc(100svh-var(--shell-header-height)-3rem)] lg:min-h-svh">
       {/* Ambient amber glow — a single full-bleed radial gradient (no blur filter, nothing
           for the header's overflow-hidden to clip into a hard edge) that fades to fully
           transparent well before every edge of the viewport. */}
