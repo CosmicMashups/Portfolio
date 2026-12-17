@@ -178,12 +178,12 @@ export function HeroSystemEntry() {
       {/* Wordmark overlapping the bottom third of the photo. pointer-events-none here (with
           pointer-events-auto on each interactive child below) so this full-width flex item
           doesn't sit over — and block hover on — the portrait's lower portion. */}
-      <div className="relative z-10 mt-auto flex flex-col gap-4 px-[var(--shell-gutter-sm)] pb-16 [@media(max-height:900px)]:gap-3 [@media(max-height:900px)]:pb-12! pointer-events-none sm:px-[var(--shell-gutter-md)] lg:px-[var(--shell-gutter-lg)] lg:pb-24">
+      <div className="relative z-10 mt-auto flex flex-col gap-0 px-[var(--shell-gutter-sm)] pb-16 [@media(max-height:900px)]:pb-12! pointer-events-none sm:px-[var(--shell-gutter-md)] lg:px-[var(--shell-gutter-lg)] lg:pb-24">
         <motion.div
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="flex flex-wrap items-center gap-2 font-[var(--font-mono)] text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-primary)]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]"
+          className="mb-5 flex flex-wrap items-center gap-2 font-[var(--font-mono)] text-[11px] uppercase tracking-[0.18em] text-[var(--color-text-primary)]/85 [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]"
         >
           <span>Manila</span>
           <span className="text-white/40">·</span>
@@ -206,7 +206,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="max-w-xl text-sm font-medium uppercase tracking-[0.1em] text-[var(--color-text-primary)] [text-shadow:0_1px_12px_rgba(0,0,0,0.7)] sm:text-base"
+          className="mt-6 max-w-xl text-sm font-medium uppercase tracking-[0.1em] text-[var(--color-text-primary)] [text-shadow:0_1px_12px_rgba(0,0,0,0.7)] sm:text-base"
         >
           Software / ML engineer
         </motion.p>
@@ -215,7 +215,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="max-w-xl text-base font-normal leading-relaxed text-[var(--color-text-primary)] [text-shadow:0_1px_14px_rgba(0,0,0,0.8)] sm:text-lg"
+          className="mt-3 max-w-xl text-base font-normal leading-relaxed text-[var(--color-text-primary)] [text-shadow:0_1px_14px_rgba(0,0,0,0.8)] sm:text-lg"
         >
           I architect and ship machine learning systems, full-stack platforms, and offline-first mobile applications
           for real-world constraints.
@@ -225,7 +225,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="flex flex-wrap items-center gap-3 pt-1 font-[var(--font-mono)] text-xs text-[var(--color-text-primary)]/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]"
+          className="mt-6 flex flex-wrap items-center gap-3 font-[var(--font-mono)] text-xs text-[var(--color-text-primary)]/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.8)]"
         >
           <span className="inline-flex items-center gap-1.5">
             <strong className="text-sm font-semibold text-[var(--color-accent-primary)]">{PROJECTS.length}</strong> Shipped Systems
@@ -240,7 +240,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={fadeInUp}
-          className="pointer-events-auto flex flex-wrap items-center gap-4 pt-2"
+          className="pointer-events-auto mt-8 flex flex-wrap items-center gap-4"
         >
           <button
             type="button"
