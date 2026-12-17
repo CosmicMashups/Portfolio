@@ -100,7 +100,7 @@ export function SellIoPage() {
                 Retail Kiosk Architecture · High-Volume POS
               </p>
               <span className="rounded-md bg-[color:color-mix(in_oklab,var(--accent-primary)_15%,transparent)] px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-semibold text-[var(--accent-primary)]">
-                Aug–Sep 2026
+                Jul–Aug 2026
               </span>
             </div>
 

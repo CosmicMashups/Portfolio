@@ -14,7 +14,7 @@ export function AggregateMetricsBar() {
     { key: 'p', label: 'Projects shipped', value: PROJECTS.length, suffix: '' as string | undefined, decimals: 0 },
     { key: 'm', label: 'ML models', value: 3, suffix: undefined, decimals: 0 },
     { key: 'pl', label: 'Platforms', value: 4, suffix: undefined, decimals: 0 },
-    { key: 'y', label: 'Thesis year', value: 2026, suffix: undefined, decimals: 0 },
+    { key: 'y', label: 'Thesis year', value: 2025, suffix: undefined, decimals: 0 },
     { key: 'c', label: COMMODITY_LABEL, value: 20, suffix: '+' as string | undefined, decimals: 0 },
   ] as const
 

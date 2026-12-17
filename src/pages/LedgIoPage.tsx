@@ -372,7 +372,7 @@ export function LedgIoPage() {
             }}
           />
           <div className="lg-wrap" style={{ position: 'relative' }}>
-            <p className="lg-eyebrow">Accounting system · Dec 2026</p>
+            <p className="lg-eyebrow">Accounting system · Nov–Dec 2026</p>
             <h1 className="lg-h1">Ledg.io</h1>
             <hr className="lg-rule2" />
             <p style={{ fontSize: 'clamp(1.15rem,2.4vw,1.5rem)', maxWidth: '30ch', lineHeight: 1.35, fontWeight: 500, margin: 0 }}>{project.tagline}</p>

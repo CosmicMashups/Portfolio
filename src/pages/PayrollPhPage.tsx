@@ -229,7 +229,7 @@ export function PayrollPhPage() {
         <header ref={heroRef} style={{ padding: 'clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3rem)', position: 'relative', overflow: 'hidden' }}>
           <div className="pp-wrap" style={{ display: 'grid', gap: '2.5rem', gridTemplateColumns: 'repeat(auto-fit,minmax(18rem,1fr))', alignItems: 'center' }}>
             <div>
-              <p className="pp-eyebrow">Co-developed with a lead developer · Jun to Dec 2026</p>
+              <p className="pp-eyebrow">Co-developed with a lead developer · Aug to Sep 2026</p>
               <h1 className="pp-h1 pp-serif">PayrollPH</h1>
               <p style={{ fontSize: 'clamp(1.1rem,2.2vw,1.4rem)', lineHeight: 1.4, fontWeight: 500, maxWidth: '28ch', margin: '1rem 0 0' }}>
                 HR and payroll for Philippine workplaces, with the rules held in the database
