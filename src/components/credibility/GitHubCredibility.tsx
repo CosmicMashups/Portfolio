@@ -4,6 +4,24 @@ import { BorderTrace } from '@/components/ui/BorderTrace'
 import { ProjectCircleLogo } from '@/components/projects/ProjectCircleLogo'
 import { KineticCounter } from '@/components/ui/KineticCounter'
 import { PROJECTS } from '@/config/projects.registry'
+
+/** Display order for the complexity list. */
+const COMPLEXITY_ORDER_IDS = [
+  'expens_io_business',
+  'pocketpt',
+  'purch_io',
+  'schedul_io',
+  'ledg_io',
+  'mashhub',
+  'payrollph',
+  'sell_io',
+  'arimarket',
+  'expens_io',
+  'registrar',
+] as const
+const COMPLEXITY_ORDER = COMPLEXITY_ORDER_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
+  (p): p is (typeof PROJECTS)[number] => !!p,
+)
 import {
   GITHUB_PROFILE_URL,
   GITHUB_PROFILE_SNAKE_SVG_URL,
@@ -189,7 +207,7 @@ export function GitHubCredibility() {
           <h3 className="text-lg font-semibold text-[var(--global-text)]">Project complexity (registry)</h3>
           <LanguageBars />
           <ul className="mt-6 space-y-2.5 text-sm">
-            {PROJECTS.map((p) => (
+            {COMPLEXITY_ORDER.map((p) => (
               <li
                 key={p.id}
                 className="flex items-center justify-between gap-3 rounded border border-[var(--global-border)] px-3 py-2"
