@@ -173,7 +173,7 @@ export function HeroSystemEntry() {
         initial={reduce ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: motionEase }}
-        className="relative z-10 flex items-center justify-between px-[var(--shell-gutter-sm)] pt-24 sm:px-[var(--shell-gutter-md)] sm:pt-28 lg:px-[var(--shell-gutter-lg)] lg:pt-32"
+        className="relative z-10 flex items-center justify-between px-[var(--shell-gutter-sm)] pt-24 sm:px-[var(--shell-gutter-md)] sm:pt-28 lg:px-[var(--shell-gutter-lg)] lg:pt-32 [@media(max-height:900px)]:pt-[4.5rem]!"
       >
         <span className="font-[var(--font-mono)] text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent-primary)]">
           01 // Origin
@@ -190,7 +190,7 @@ export function HeroSystemEntry() {
       {/* Wordmark overlapping the bottom third of the photo. pointer-events-none here (with
           pointer-events-auto on each interactive child below) so this full-width flex item
           doesn't sit over — and block hover on — the portrait's lower portion. */}
-      <div className="relative z-10 mt-auto flex flex-col gap-4 px-[var(--shell-gutter-sm)] pb-10 pointer-events-none sm:px-[var(--shell-gutter-md)] lg:px-[var(--shell-gutter-lg)] lg:pb-14">
+      <div className="relative z-10 mt-auto flex flex-col gap-4 px-[var(--shell-gutter-sm)] pb-10 [@media(max-height:900px)]:gap-3 [@media(max-height:900px)]:pb-5! pointer-events-none sm:px-[var(--shell-gutter-md)] lg:px-[var(--shell-gutter-lg)] lg:pb-14">
         <motion.h1
           ref={nameRef}
           initial={reduce ? false : 'hidden'}
@@ -276,7 +276,7 @@ export function HeroSystemEntry() {
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="group pointer-events-auto mt-4 flex items-center gap-2.5 self-start font-[var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-[var(--color-text-primary)]/60 transition-colors hover:text-[var(--color-accent-primary)]"
+          className="group pointer-events-auto mt-4 flex items-center gap-2.5 self-start [@media(max-height:900px)]:hidden font-[var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-[var(--color-text-primary)]/60 transition-colors hover:text-[var(--color-accent-primary)]"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/25 transition-all group-hover:border-[var(--color-accent-primary)] group-hover:bg-[var(--color-accent-primary-dim)]">
             <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden />
