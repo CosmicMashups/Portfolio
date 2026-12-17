@@ -33,24 +33,13 @@ export function CosmicChannel() {
 
   return (
     <div className="overflow-hidden rounded-[var(--radius-project)] border border-[var(--global-border)] bg-[var(--global-surface)]/70">
-      {/* Banner: blurred full-art backdrop fills the width; the sharp character art sits left and
-          fades out, so the dated promo text in the original banner never shows. */}
-      <div aria-hidden className="relative h-36 w-full overflow-hidden bg-[#0b1d4d] sm:h-48">
-        <div
-          className="absolute inset-0 scale-110 bg-cover bg-center opacity-60 blur-2xl"
-          style={{ backgroundImage: `url(${bannerUrl})` }}
-        />
-        <div
-          className="absolute inset-y-0 left-0 aspect-[2.5/1] max-w-full bg-no-repeat"
-          style={{
-            backgroundImage: `url(${bannerUrl})`,
-            backgroundSize: 'auto 100%',
-            backgroundPosition: '24% 0',
-            maskImage: 'linear-gradient(to right, black 55%, transparent)',
-            WebkitMaskImage: 'linear-gradient(to right, black 55%, transparent)',
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--global-surface)]/90 via-transparent to-transparent" />
+      {/* Banner: sharp, cropped to the left half of the artwork so the dated promo text stays out. */}
+      <div
+        aria-hidden
+        className="relative min-h-32 w-full bg-[#0b1d4d] bg-[length:auto_170%] bg-[position:2%_18%] bg-no-repeat sm:aspect-[4.2/1] sm:bg-[length:180%_auto] sm:bg-[position:0%_14%]"
+        style={{ backgroundImage: `url(${bannerUrl})` }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--global-surface)]/70 via-transparent to-transparent" />
       </div>
 
       {/* Identity + stats */}
