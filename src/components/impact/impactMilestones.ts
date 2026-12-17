@@ -11,7 +11,7 @@ export interface ImpactMilestone {
 export const IMPACT_MILESTONES: ImpactMilestone[] = [
   {
     projectId: 'ledg_io',
-    year: 'Dec 2026',
+    year: 'Nov–Dec 2026',
     impact:
       'Multi-company double-entry accounting system that can prove its books were not changed: ledger rules in PostgreSQL, SHA-256 hash chains, idempotent posting and a drilled backup restore.',
     metrics: [
@@ -21,19 +21,8 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
     ],
   },
   {
-    projectId: 'payrollph',
-    year: 'Jun–Dec 2026',
-    impact:
-      'Co-developed Philippine HRIS and payroll web app: Supabase with Row Level Security instead of a custom server, database-backed leave, a public filing page and CSV import, plus payroll and leave-credit fixes.',
-    metrics: [
-      { label: 'Role', value: 'Co-developer' },
-      { label: 'Backend', value: 'Supabase + RLS' },
-      { label: 'Frontend', value: 'Vue 3 + TypeScript' },
-    ],
-  },
-  {
     projectId: 'purch_io',
-    year: 'Aug–Sep 2026',
+    year: 'Aug–Oct 2026',
     impact:
       'Config-driven multi-vertical POS platform: single pricing engine adapting to six business verticals with offline-first Drift SQLite sync and BIR-staged compliance.',
     metrics: [
@@ -43,14 +32,14 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
     ],
   },
   {
-    projectId: 'sell_io',
+    projectId: 'payrollph',
     year: 'Aug–Sep 2026',
     impact:
-      'Stock-aware self-service kiosk & POS architecture: append-only inventory ledger, 5-minute atomic TTL reservations, and edge-first SQLite offline sync for high-volume apparel retail.',
+      'Co-developed Philippine HRIS and payroll web app: Supabase with Row Level Security instead of a custom server, database-backed leave, a public filing page and CSV import, plus payroll and leave-credit fixes.',
     metrics: [
-      { label: 'Sync latency', value: '<100ms SignalR' },
-      { label: 'Reservation lock', value: '5-min TTL' },
-      { label: 'Architecture', value: 'Edge-first .NET 8' },
+      { label: 'Role', value: 'Co-developer' },
+      { label: 'Backend', value: 'Supabase + RLS' },
+      { label: 'Frontend', value: 'Vue 3 + TypeScript' },
     ],
   },
   {
@@ -63,8 +52,19 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
     ],
   },
   {
+    projectId: 'sell_io',
+    year: 'Jul–Aug 2026',
+    impact:
+      'Stock-aware self-service kiosk & POS architecture: append-only inventory ledger, 5-minute atomic TTL reservations, and edge-first SQLite offline sync for high-volume apparel retail.',
+    metrics: [
+      { label: 'Sync latency', value: '<100ms SignalR' },
+      { label: 'Reservation lock', value: '5-min TTL' },
+      { label: 'Architecture', value: 'Edge-first .NET 8' },
+    ],
+  },
+  {
     projectId: 'expens_io_business',
-    year: 'May–Aug 2026',
+    year: 'Jun–Aug 2026',
     impact: 'Enterprise procurement ERP replacing four Excel workbooks, with Row Level Security as the real authorization boundary, not just UI gating.',
     metrics: [
       { label: 'Route screens', value: '37' },
@@ -73,7 +73,7 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
   },
   {
     projectId: 'mashhub',
-    year: '2026',
+    year: 'Jan–Mar 2026',
     impact: 'Creative metadata workspace: fuzzy search, harmonic graphs, and honest weight controls for DJs.',
     metrics: [
       { label: 'Workflow', value: 'Analysis + sequencing' },
@@ -81,17 +81,8 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
     ],
   },
   {
-    projectId: 'expens_io',
-    year: '2025',
-    impact: 'Cross-platform finance tracking with local-first trust: insights never replace raw ledger truth.',
-    metrics: [
-      { label: 'Surfaces', value: 'Flutter multi-target' },
-      { label: 'Sync', value: 'Firebase-ready' },
-    ],
-  },
-  {
     projectId: 'pocketpt',
-    year: '2025',
+    year: 'Feb–Nov 2025',
     impact: 'Cross-platform rehab tooling with on-device inference and evaluation surfaces tied to clinical UX.',
     metrics: [
       { label: 'Pose guidance', value: 'On-device TFLite' },
@@ -99,8 +90,17 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
     ],
   },
   {
+    projectId: 'expens_io',
+    year: 'Jun–Aug 2025',
+    impact: 'Cross-platform finance tracking with local-first trust: insights never replace raw ledger truth.',
+    metrics: [
+      { label: 'Surfaces', value: 'Flutter multi-target' },
+      { label: 'Sync', value: 'Firebase-ready' },
+    ],
+  },
+  {
     projectId: 'arimarket',
-    year: '2024',
+    year: 'Sep–Dec 2024',
     impact: 'Commodity forecasting dashboard with uncertainty-forward metrics and regime-aware storytelling.',
     metrics: [
       { label: 'Best MAE (rice)', value: '0.388' },
@@ -109,7 +109,7 @@ export const IMPACT_MILESTONES: ImpactMilestone[] = [
   },
   {
     projectId: 'registrar',
-    year: '2019',
+    year: 'Oct 2018–Mar 2019',
     impact: 'Shipped a dual-portal registrar system with parameterized SQL and discrete status scripts, thesis-defended.',
     metrics: [
       { label: 'Document pipelines', value: '7 types' },
