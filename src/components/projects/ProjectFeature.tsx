@@ -119,9 +119,6 @@ export function ProjectFeature({ project, index }: { project: ProjectEntry; inde
   const textColumn = (
     <div className="flex flex-col gap-5">
       <div className="flex items-center gap-3">
-        <p className="font-[var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-[var(--accent-primary)]">
-          Project / 0{index + 1}
-        </p>
         <span className="rounded-full border border-[var(--global-border)] px-2 py-0.5 text-[10px] text-[var(--global-text-muted)]">
           Complexity: {project.complexity}
         </span>

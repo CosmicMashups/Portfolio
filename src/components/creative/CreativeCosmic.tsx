@@ -20,21 +20,6 @@ function Waveform() {
   )
 }
 
-const PRINCIPLES = [
-  {
-    title: 'Density with Clarity',
-    body: 'Dark-first shells and monospaced numerics keep dashboards legible under load, the same discipline as AriMarket and MashHub.',
-  },
-  {
-    title: 'Motion with Purpose',
-    body: 'Scroll-entry choreography and counters answer “what changed?” rather than running ornamental loops that fight reading order.',
-  },
-  {
-    title: 'Systems over Surfaces',
-    body: 'Typography pairs Anton with JetBrains Mono so headlines and data read as one system, not a template swap.',
-  },
-] as const
-
 const CREATIVE_PLAYLIST_ID = 'PLBEulYRpIfe5M75Bvhdi8x0GDT8-IHoCW'
 const CREATIVE_PLAYLIST_URL = `https://www.youtube.com/playlist?list=${CREATIVE_PLAYLIST_ID}`
 
@@ -65,10 +50,6 @@ export function CreativeCosmic() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="max-w-xl text-sm text-[var(--global-text-muted)]">
-          The work everywhere else on this page is the on-track story. This is off track: who I am in the field and
-          in front of clients.
-        </p>
         <div className="mt-5">
           <BeyondCodeGallery />
         </div>
@@ -81,21 +62,6 @@ export function CreativeCosmic() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        {PRINCIPLES.map((p) => (
-          <TiltCard key={p.title} maxTilt={5}>
-            <BorderTrace className="h-full rounded-[var(--radius-project)]">
-              <div className="flex h-full flex-col rounded-[var(--radius-project)] border border-[var(--global-border)] bg-[var(--surface-tint)] p-5">
-                <p className="font-[var(--font-mono)] text-[10px] uppercase tracking-[0.2em] text-[var(--accent-primary)]">
-                  {p.title}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-[var(--global-text-muted)]">{p.body}</p>
-              </div>
-            </BorderTrace>
-          </TiltCard>
-        ))}
-      </div>
-
       <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
         <TiltCard>
           <BorderTrace>
@@ -104,10 +70,6 @@ export function CreativeCosmic() {
                 CosmicMashups
               </p>
               <h3 className="mt-2 text-xl font-semibold text-[var(--global-text)]">Creative signal, same rigor</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--global-text-muted)]">
-                Mashups share the same narrative: controlled composition under noisy inputs. This panel stays minimal,
-                a waveform motif and a direct link, so the engineering story stays primary.
-              </p>
               <a
                 href="https://www.youtube.com/@CosmicMashups"
                 target="_blank"
@@ -153,12 +115,7 @@ export function CreativeCosmic() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="font-[var(--font-mono)] text-[10px] uppercase tracking-[0.2em] text-[var(--accent-primary)]">
-              Embedded media
-            </p>
-            <p className="mt-1 max-w-xl text-sm text-[var(--global-text-muted)]">
-              Each card is a different track from the #PersonalBest playlist, still in full playlist context on YouTube.
-            </p>
+            <h4 className="text-sm font-semibold text-[var(--global-text)]">#PersonalBest</h4>
           </div>
           <a
             href={CREATIVE_PLAYLIST_URL}

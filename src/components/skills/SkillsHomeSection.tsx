@@ -38,10 +38,6 @@ export function SkillsHomeSection() {
     <div id="skills" className="scroll-mt-[var(--shell-header-height)]">
       <ChapterTitleCard kicker="06 // Skills" title="Expertise Network" />
       <Section id="skills-content" tone="light" hideHeader bleed={false}>
-        <p className="mb-6 max-w-3xl text-sm text-[var(--global-text-muted)] md:mb-8">
-          Nodes aggregate to shipped projects; edges encode adjacent practice. Hover for context, click to jump to a
-          representative module.
-        </p>
         <div ref={graphRef} className="min-h-[360px] w-full min-w-0">
           {graphInView ? (
             <Suspense
@@ -53,7 +49,7 @@ export function SkillsHomeSection() {
             </Suspense>
           ) : (
             <Panel className="flex min-h-[360px] items-center justify-center text-sm text-[var(--global-text-muted)]">
-              Scroll closer to load the interactive graph.
+              Loading skills graph…
             </Panel>
           )}
         </div>

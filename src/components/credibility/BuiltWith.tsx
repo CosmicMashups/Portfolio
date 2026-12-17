@@ -50,9 +50,6 @@ export function BuiltWith() {
     <Tooltip.Provider delayDuration={120}>
       <div className="rounded-[var(--radius-project)] border border-[var(--global-border)] bg-[var(--global-surface)]/50 p-6 md:p-8">
         <h3 className="text-lg font-semibold text-[var(--global-text)]">Built with</h3>
-        <p className="mt-2 text-sm text-[var(--global-text-muted)]">
-          Portfolio stack grouped by layer. Hover a pill to see where it appears in shipped projects (registry-backed).
-        </p>
         <div className="mt-8 space-y-8">
           {(['Frontend', 'Backend', 'AI / ML', 'Mobile'] as const).map((layer) => {
             const rows = grouped.get(layer) ?? []
