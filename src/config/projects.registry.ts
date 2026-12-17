@@ -8,8 +8,8 @@ import bgExpensIoBusiness from '@/assets/background/expens_io_business.jpg'
 import bgSchedulIo from '@/assets/background/schedul_io.jpg'
 import bgSellIo from '@/assets/background/sell_io.jpg'
 import bgPurchIo from '@/assets/background/purch_io.jpg'
-import bgLedgIo from '@/assets/background/ledg_io.svg'
-import bgPayrollPh from '@/assets/background/payrollph.svg'
+import bgLedgIo from '@/assets/background/ledg_io.jpg'
+import bgPayrollPh from '@/assets/background/payrollph.jpg'
 
 export type { ProjectId, VizKind }
 

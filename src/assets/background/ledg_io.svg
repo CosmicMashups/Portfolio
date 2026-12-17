@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="900" fill="#0E1512"/><g stroke="#1F3A2F" stroke-width="1.5">
-<path d="M0 150h1600M0 230h1600M0 310h1600M0 390h1600M0 470h1600M0 550h1600M0 630h1600M0 710h1600M0 790h1600"/></g><g stroke="#2A5A45" stroke-width="2"><path d="M260 0v900M1340 0v900"/></g>
-<g font-family="IBM Plex Mono, monospace" font-size="22" fill="#7FA895"><text x="290" y="140">JE-0001  2026-12-01  Opening balances</text><text x="290" y="220">JE-0002  2026-12-03  Sales invoice 118</text><text x="290" y="300">JE-0003  2026-12-05  Rent, December</text><text x="290" y="380">JE-0004  2026-12-09  Supplier payment</text><text x="290" y="460">JE-0005  2026-12-12  Accrued utilities</text></g>
-<g fill="none" stroke="#D2AE5E" stroke-width="3"><rect x="880" y="560" width="150" height="70" rx="35"/><rect x="1000" y="560" width="150" height="70" rx="35" opacity=".7"/><rect x="1120" y="560" width="150" height="70" rx="35" opacity=".45"/></g>
-<g font-family="IBM Plex Mono, monospace" font-size="20" fill="#D2AE5E"><text x="905" y="602">9f3a1c</text><text x="1025" y="602">c07be2</text><text x="1145" y="602">51d8a4</text></g>
-<path d="M290 700h1020M290 712h1020" stroke="#D2AE5E" stroke-width="3"/></svg>

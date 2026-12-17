@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Ledg.io mark"><rect width="256" height="256" fill="#12382B"/><g fill="none" stroke="#D2AE5E" stroke-width="6" stroke-linecap="round"><path d="M64 72h128M64 104h128M64 136h92"/><path d="M64 176h128M64 184h128" stroke-width="4"/></g><g fill="none" stroke="#4FB38A" stroke-width="7"><rect x="150" y="124" width="44" height="26" rx="13"/><rect x="176" y="124" width="44" height="26" rx="13" opacity=".55"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="205 205 614 614" width="614" height="614" role="img" aria-label="Ledg.io">
+  <rect x="205" y="205" width="614" height="614" rx="111" fill="#1f3d36"/>
+  <path fill="#ffffff" d="M338 317H512L481 364V561H596L639 527H644V632H340L372 586V366Z"/>
+  <path fill="#ffffff" d="M337 662H723V683H337ZM337 703H723V724H337Z"/>
+  <circle cx="702.5" cy="600" r="32.5" fill="#b08a3e"/>
+</svg>
