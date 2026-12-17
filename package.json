@@ -35,6 +35,7 @@
     "react-use-measure": "^2.1.7",
     "reading-time": "^1.5.0",
     "recharts": "^3.8.1",
+    "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.5.0",
     "three": "^0.185.1"
   },
