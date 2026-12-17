@@ -1,0 +1,398 @@
+{
+ "arimarket/arimarket-01-tomato-forecast": [
+  1800,
+  1125
+ ],
+ "arimarket/arimarket-02-rice-forecast": [
+  1800,
+  1125
+ ],
+ "arimarket/arimarket-03-dashboard": [
+  1800,
+  1125
+ ],
+ "arimarket/arimarket-04-tomato-dark": [
+  1800,
+  1125
+ ],
+ "arimarket/arimarket-05-contact-form": [
+  1800,
+  1125
+ ],
+ "arimarket/arimarket-06-commodities": [
+  1800,
+  1125
+ ],
+ "expens_io/expens_io-01-dashboard": [
+  739,
+  1600
+ ],
+ "expens_io/expens_io-02-spending-score": [
+  739,
+  1600
+ ],
+ "expens_io/expens_io-03-reports": [
+  739,
+  1600
+ ],
+ "expens_io/expens_io-04-budget": [
+  739,
+  1600
+ ],
+ "expens_io/expens_io-05-transactions": [
+  739,
+  1600
+ ],
+ "expens_io/expens_io-06-achievements": [
+  739,
+  1600
+ ],
+ "expens_io/expens_io-07-add-expense": [
+  739,
+  1600
+ ],
+ "expens_io/expens_io-08-desktop-dashboard": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-01-dashboard": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-02-approvals": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-03-project-detail": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-04-project-monitoring": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-05-daily-expenses": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-06-prf": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-07-canvassing": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-08-purchase-order": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-09-supplier-performance": [
+  1800,
+  1125
+ ],
+ "expens_io_business/expens_io_business-10-inventory": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-01-journal-entry-grid": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-02-verify-books-intact": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-03-trial-balance": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-04-chart-of-accounts": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-05-period-close-digest": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-06-reverse-and-replace": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-07-sign-in-totp": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-08-company-switcher": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-09-documents-panel": [
+  1800,
+  1125
+ ],
+ "ledg_io/ledg_io-10-tamper-detected": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-01-suggestions-dark": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-02-kanban-board": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-03-library-fuzzy-search": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-04-harmonic-wheel": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-05-suggestions-light": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-06-kanban-dark": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-07-matrix-view": [
+  1800,
+  1125
+ ],
+ "mashhub/mashhub-08-mobile-library": [
+  739,
+  1600
+ ],
+ "mashhub/mashhub-09-mobile-kanban": [
+  739,
+  1600
+ ],
+ "payrollph/payrollph-01-payroll-run-detail": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-02-payroll-lifecycle": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-03-dashboard": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-04-employees": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-05-documents-201-file": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-06-leave-approvals": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-07-loans-closed": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-08-leave-credits": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-09-employee-my-payslip": [
+  1800,
+  1125
+ ],
+ "payrollph/payrollph-10-public-leave-filing": [
+  1800,
+  1125
+ ],
+ "pocketpt/pocketpt-01-pose-session-skeleton": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-02-dashboard-today": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-03-clinical-report": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-04-pain-moderate-amber": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-05-pain-low-green": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-06-pain-severe-red": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-07-assessment-summary": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-08-exercise-preparation": [
+  720,
+  1600
+ ],
+ "pocketpt/pocketpt-09-assessment-goal": [
+  720,
+  1600
+ ],
+ "purch_io/purch_io-01-pin-unlock": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-02-checkout-senior-pwd": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-03-payment-gcash-qr": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-04-receipt": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-05-item-variant-matrix": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-06-item-combo": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-07-item-weight-tingi": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-08-offline-banner": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-09-audit-log": [
+  1800,
+  1350
+ ],
+ "purch_io/purch_io-10-devices": [
+  1800,
+  1350
+ ],
+ "registrar/registrar-01-admin-requests": [
+  1800,
+  1125
+ ],
+ "registrar/registrar-02-client-form137-upload": [
+  1800,
+  1125
+ ],
+ "registrar/registrar-03-client-dashboard": [
+  1800,
+  1125
+ ],
+ "registrar/registrar-04-admin-enrollment-view": [
+  1800,
+  1125
+ ],
+ "registrar/registrar-05-status-before": [
+  1800,
+  1125
+ ],
+ "registrar/registrar-06-status-after": [
+  1800,
+  1125
+ ],
+ "registrar/registrar-07-login-client": [
+  1800,
+  1125
+ ],
+ "registrar/registrar-08-login-admin": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-01-staff-calendar": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-02-staff-dashboard": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-03-staff-queue": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-04-staff-checkin": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-05-staff-patients": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-06-staff-doctors-invite": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-07-patient-find-doctor": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-08-patient-slot-picker": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-09-patient-my-appointments": [
+  1800,
+  1125
+ ],
+ "schedul_io/schedul_io-10-doctor-schedule-queue": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-01-product-detail": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-02-catalog": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-03-qrph-payment": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-04-confirmation-receipt": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-05-kiosk-home": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-06-fulfillment-staff-assist": [
+  1800,
+  1301
+ ],
+ "sell_io/sell_io-07-stock-sync-before": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-08-stock-sync-after": [
+  1800,
+  1125
+ ],
+ "sell_io/sell_io-09-staff-assist-order": [
+  1800,
+  1125
+ ]
+}
