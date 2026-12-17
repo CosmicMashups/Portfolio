@@ -41,7 +41,7 @@ export function ManifestoSection() {
           // chapter's natural exit.
           start: 'top bottom',
           end: 'bottom bottom',
-          scrub: 0.6,
+          scrub: 0.2,
           onUpdate: (self) => {
             if (steps > 1) setFrame(Math.min(steps - 1, Math.floor(self.progress * steps)))
           },
@@ -74,7 +74,7 @@ export function ManifestoSection() {
   }, [reduce])
 
   return (
-    <div ref={sectionRef} id="manifesto" className="relative min-h-[280vh] w-full bg-[var(--color-bg-base)]">
+    <div ref={sectionRef} id="manifesto" className="relative min-h-[150vh] w-full bg-[var(--color-bg-base)]">
       {/* pt-[header-height] so centering is computed over the space actually visible
           below the fixed nav bar, not the full sticky viewport it overlaps — otherwise
           the quote reads as vertically high instead of centered. */}
