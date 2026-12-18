@@ -189,7 +189,7 @@ export function LifecycleCarousel() {
             onClick={handlePrev}
             disabled={!canScrollLeft}
             aria-label="Previous lifecycle stage"
-            className={`group flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
+            className={`group flex h-11 w-11 shrink-0 sm:h-9 sm:w-9 items-center justify-center rounded-full border transition-all ${
               canScrollLeft
                 ? 'border-white/20 bg-white/5 text-[var(--color-text-primary)] hover:border-[#ff6b1a] hover:bg-[#ff6b1a]/15 hover:text-[#ff6b1a] active:scale-95'
                 : 'border-white/5 bg-transparent text-white/20 cursor-not-allowed'
@@ -203,7 +203,7 @@ export function LifecycleCarousel() {
             onClick={handleNext}
             disabled={!canScrollRight}
             aria-label="Next lifecycle stage"
-            className={`group flex h-9 w-9 items-center justify-center rounded-full border transition-all ${
+            className={`group flex h-11 w-11 shrink-0 sm:h-9 sm:w-9 items-center justify-center rounded-full border transition-all ${
               canScrollRight
                 ? 'border-white/20 bg-white/5 text-[var(--color-text-primary)] hover:border-[#ff6b1a] hover:bg-[#ff6b1a]/15 hover:text-[#ff6b1a] active:scale-95'
                 : 'border-white/5 bg-transparent text-white/20 cursor-not-allowed'
@@ -314,7 +314,7 @@ export function LifecycleCarousel() {
             type="button"
             onClick={() => scrollToIndex(idx)}
             aria-label={`Jump to stage ${step.number}: ${step.title}`}
-            className={`h-1.5 rounded-full transition-all ${
+            className={`relative h-1.5 rounded-full transition-all after:absolute after:-inset-x-[3px] after:-inset-y-4 after:content-[''] ${
               idx === currentIndex
                 ? 'w-6 bg-[#ff6b1a]'
                 : 'w-1.5 bg-white/20 hover:bg-white/40'
