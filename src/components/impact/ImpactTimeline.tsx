@@ -74,7 +74,7 @@ export function ImpactTimeline() {
                   <p className="font-[var(--font-mono)] text-[10px] text-[var(--global-text-muted)]">{m.year}</p>
                   <Link
                     to={`/projects/${slug}`}
-                    className="mt-1 inline-flex rounded-md font-[var(--font-display)] text-lg font-semibold text-[var(--global-text)] outline-offset-2 hover:text-[var(--accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
+                    className="mt-1 inline-flex min-h-11 items-center rounded-md md:min-h-0 font-[var(--font-display)] text-lg font-semibold text-[var(--global-text)] outline-offset-2 hover:text-[var(--accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
                   >
                     <span className="rounded-full border border-[color:color-mix(in_oklab,var(--accent-primary)_35%,var(--global-border))] bg-[color:color-mix(in_oklab,var(--accent-primary)_12%,transparent)] px-2.5 py-0.5 text-sm">
                       {title}
@@ -87,7 +87,7 @@ export function ImpactTimeline() {
                     {m.metrics.map((x) => (
                       <li
                         key={x.label}
-                        className="rounded-md border border-[var(--global-border)] px-2 py-1 font-[var(--font-mono)] text-[10px] text-[var(--global-text)]"
+                        className="rounded-md border border-[var(--global-border)] px-2 py-1 font-[var(--font-mono)] text-[11px] md:text-[10px] text-[var(--global-text)]"
                       >
                         <span className="text-[var(--global-text-muted)]">{x.label}: </span>
                         {x.value}
