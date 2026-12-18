@@ -264,7 +264,7 @@ export function HeroSystemEntry() {
 
           <Link
             to="/thoughts"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--color-text-primary)]/75 underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline"
+            className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--color-text-primary)]/75 underline-offset-4 hover:text-[var(--color-text-primary)] hover:underline"
           >
             <span>Engineering notes</span>
             <span aria-hidden>→</span>
