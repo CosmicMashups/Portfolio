@@ -723,3 +723,20 @@
     color: rgba(245, 245, 240, 0.64);
   }
 }
+
+/* 44px tap area without moving the underline. */
+@media (pointer: coarse), (max-width: 767px) {
+  .pt-link {
+    position: relative;
+    transition: color 0.25s, border-color 0.25s,
+      transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .pt-link::after {
+    content: "";
+    position: absolute;
+    inset: -16px -8px;
+  }
+  .pt-link:active {
+    transform: scale(0.97);
+  }
+}
