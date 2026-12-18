@@ -711,3 +711,15 @@
     transform: none;
   }
 }
+
+/* ---------- Phones and touch ---------- */
+
+@media (max-width: 767px) {
+  .pt-stacked .pt-intro-title {
+    font-size: clamp(2.75rem, 13.5vw, 6rem);
+  }
+  .pt-stack-line {
+    letter-spacing: 0.08em;
+    color: rgba(245, 245, 240, 0.64);
+  }
+}
